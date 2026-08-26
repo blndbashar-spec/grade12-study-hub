@@ -4,233 +4,282 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Grade 12 Study Hub</title>
+<title>Grade 12 — Scientific Study Hub</title>
 
 <style>
 *{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:Tahoma, Arial, sans-serif;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body{
-    background:#f5f7fb;
-    color:#172033;
-    min-height:100vh;
+  font-family:Arial,Tahoma,sans-serif;
+  background:#f4f7fb;
+  color:#172033;
+  line-height:1.8;
 }
 
 header{
-    background:linear-gradient(135deg,#0757c9,#123b91);
-    color:white;
-    text-align:center;
-    padding:35px 15px 42px;
+  background:linear-gradient(135deg,#0756d9,#173a9e);
+  color:white;
+  padding:55px 20px;
+  text-align:center;
 }
 
 header h1{
-    font-size:36px;
-    margin-bottom:10px;
+  font-size:42px;
+  margin-bottom:8px;
 }
 
 header p{
-    font-size:16px;
-    opacity:.95;
+  font-size:18px;
+  opacity:.9;
+}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#fff;
+  box-shadow:0 3px 15px #0001;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:12px;
+  flex-wrap:wrap;
+}
+
+nav button{
+  border:0;
+  background:#eef4ff;
+  color:#1451b8;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+nav button:hover{
+  background:#145bd8;
+  color:white;
 }
 
 .container{
-    width:92%;
-    max-width:1150px;
-    margin:35px auto;
+  max-width:1200px;
+  margin:auto;
+  padding:35px 18px;
 }
 
-.section-title{
-    text-align:center;
-    margin-bottom:25px;
+.hero{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 8px 30px #0000000d;
+  margin-bottom:30px;
+  text-align:center;
 }
 
-.section-title h2{
-    font-size:25px;
-    color:#123b91;
-}
-
-.section-title p{
-    color:#6b7280;
-    margin-top:8px;
-}
-
-.subjects{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:20px;
-}
-
-.card{
-    background:white;
-    border-radius:18px;
-    padding:25px 20px;
-    text-align:center;
-    box-shadow:0 8px 25px rgba(0,0,0,.07);
-    border:1px solid #edf0f5;
-    transition:.25s;
-}
-
-.card:hover{
-    transform:translateY(-6px);
-    box-shadow:0 15px 35px rgba(0,0,0,.12);
-}
-
-.icon{
-    font-size:42px;
-    margin-bottom:12px;
-}
-
-.card h3{
-    font-size:20px;
-    margin-bottom:9px;
-}
-
-.card p{
-    color:#737b8c;
-    font-size:14px;
-    line-height:1.8;
-    min-height:50px;
-}
-
-.btn{
-    display:inline-block;
-    margin-top:17px;
-    background:#0879e8;
-    color:white;
-    padding:10px 25px;
-    border-radius:9px;
-    text-decoration:none;
-    border:none;
-    cursor:pointer;
-    font-size:14px;
-    transition:.2s;
-}
-
-.btn:hover{
-    background:#075ec0;
-}
-
-.tools{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    gap:18px;
-    margin-top:50px;
-}
-
-.tool{
-    background:white;
-    border-radius:16px;
-    padding:24px;
-    text-align:center;
-    box-shadow:0 7px 22px rgba(0,0,0,.06);
-    cursor:pointer;
-    transition:.2s;
-}
-
-.tool:hover{
-    transform:translateY(-4px);
-}
-
-.tool .icon{
-    font-size:34px;
-}
-
-.tool h3{
-    margin-bottom:8px;
-}
-
-.tool p{
-    color:#777;
-    font-size:13px;
-}
-
-footer{
-    margin-top:70px;
-    background:#111827;
-    color:white;
-    text-align:center;
-    padding:25px 15px;
-}
-
-.modal{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.6);
-    z-index:1000;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.modal-box{
-    background:white;
-    width:100%;
-    max-width:600px;
-    max-height:85vh;
-    overflow:auto;
-    border-radius:20px;
-    padding:28px;
-    position:relative;
-}
-
-.close{
-    position:absolute;
-    left:18px;
-    top:15px;
-    border:none;
-    background:#eee;
-    width:35px;
-    height:35px;
-    border-radius:50%;
-    cursor:pointer;
-    font-size:18px;
-}
-
-.modal-box h2{
-    color:#123b91;
-    margin-bottom:15px;
-}
-
-.lesson{
-    background:#f5f7fb;
-    padding:15px;
-    margin:10px 0;
-    border-radius:12px;
-}
-
-.lesson h4{
-    margin-bottom:7px;
+.hero h2{
+  color:#145bd8;
+  margin-bottom:10px;
 }
 
 .search{
-    width:100%;
-    max-width:500px;
-    display:block;
-    margin:0 auto 25px;
-    padding:14px 18px;
-    border:1px solid #ddd;
-    border-radius:12px;
-    outline:none;
-    font-size:15px;
+  width:100%;
+  padding:15px;
+  border:1px solid #d8e0ed;
+  border-radius:12px;
+  margin-top:20px;
+  font-size:16px;
+}
+
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 6px 25px #0000000c;
+  border:1px solid #e7edf6;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 35px #00000015;
+}
+
+.icon{
+  font-size:42px;
+  margin-bottom:8px;
+}
+
+.card h3{
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+.card p{
+  color:#667085;
+  margin-bottom:15px;
+}
+
+.btn{
+  border:0;
+  background:#1461dc;
+  color:white;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn:hover{
+  background:#0d45a7;
+}
+
+.tools{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:35px;
+}
+
+.tool{
+  background:#172033;
+  color:white;
+  padding:25px;
+  border-radius:18px;
+  cursor:pointer;
+}
+
+.tool h3{
+  margin-bottom:5px;
+}
+
+.tool p{
+  color:#cbd5e1;
+}
+
+.section{
+  display:none;
+}
+
+.section.active{
+  display:block;
+}
+
+.back{
+  margin-bottom:20px;
+  background:#e9eff9;
+  color:#173f87;
+}
+
+.topic{
+  background:white;
+  border-radius:16px;
+  margin:15px 0;
+  overflow:hidden;
+  border:1px solid #e2e8f0;
+}
+
+.topic button{
+  width:100%;
+  text-align:right;
+  border:0;
+  background:white;
+  padding:18px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.topic-content{
+  display:none;
+  padding:20px;
+  background:#f8fafc;
+}
+
+.topic.open .topic-content{
+  display:block;
+}
+
+.definition{
+  background:#eaf3ff;
+  border-right:5px solid #1765dc;
+  padding:15px;
+  margin:12px 0;
+  border-radius:8px;
+}
+
+.formula{
+  background:#fff6db;
+  border-right:5px solid #e9a400;
+  padding:15px;
+  margin:12px 0;
+  border-radius:8px;
+  font-size:18px;
+  direction:ltr;
+  text-align:center;
+}
+
+.example{
+  background:#ecfdf3;
+  border-right:5px solid #16a05d;
+  padding:15px;
+  margin:12px 0;
+  border-radius:8px;
+}
+
+.quiz-box{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 5px 25px #0001;
+}
+
+.option{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border:1px solid #dbe3ef;
+  background:white;
+  border-radius:10px;
+  cursor:pointer;
+  text-align:right;
+}
+
+.option:hover{
+  background:#eef5ff;
+}
+
+#result{
+  margin-top:20px;
+  font-weight:bold;
+}
+
+footer{
+  margin-top:50px;
+  background:#111827;
+  color:white;
+  text-align:center;
+  padding:25px;
 }
 
 @media(max-width:600px){
-    header h1{
-        font-size:27px;
-    }
+  header h1{
+    font-size:30px;
+  }
 
-    .container{
-        width:94%;
-    }
-
-    .card{
-        padding:20px 15px;
-    }
+  .container{
+    padding:20px 12px;
+  }
 }
 </style>
 </head>
@@ -238,303 +287,583 @@ footer{
 <body>
 
 <header>
-    <h1>Grade 12 — Scientific</h1>
-    <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی - کوردستان</p>
+  <h1>Grade 12 — Scientific</h1>
+  <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی ـ کوردستان</p>
 </header>
+[8/26/2026 5:56 AM] Blnd ": <nav>
+  <button onclick="showHome()">سەرەتا</button>
+  <button onclick="openSubject('chemistry')">کیمیا</button>
+  <button onclick="openSubject('physics')">فیزیا</button>
+  <button onclick="openSubject('math')">بیرکاری</button>
+  <button onclick="openSubject('biology')">زیندەزانی</button>
+  <button onclick="openSubject('english')">English</button>
+  <button onclick="openSubject('arabic')">عەرەبی</button>
+  <button onclick="openSubject('exam')">Exam</button>
+</nav>
 
 <main class="container">
 
-    <div class="section-title">
-        <h2>📚 وانەکان</h2>
-        <p>وانەکەت هەڵبژێرە بۆ دەستپێکردنی خوێندن</p>
-    </div>
+<!-- HOME -->
 
-    <input
-        class="search"
-        id="search"
-        type="text"
-        placeholder="🔎 گەڕان لە وانەکان..."
-        onkeyup="searchCards()"
-    >
+<section id="home" class="section active">
 
-    <div class="subjects">
-[8/26/2026 5:50 AM] Blnd ": <div class="card searchable">
-            <div class="icon">🧪</div>
-            <h3>کیمیا</h3>
-            <p>وانەکانی کیمیا، یاساکان، پێناسەکان و پرسیارەکان</p>
-            <button class="btn" onclick="openSubject('کیمیا')">کردنەوە</button>
-        </div>
+<div class="hero">
+  <h2>بەخێربێیت بۆ Grade 12 Study Hub 📚</h2>
+  <p>
+    هەموو شتە پێویستەکانی خوێندنی پۆلی ١٢ی زانستی لە یەک شوێن.
+  </p>
 
-        <div class="card searchable">
-            <div class="icon">📐</div>
-            <h3>بیرکاری</h3>
-            <p>فۆرمول، یاسا، نموونە و چارەسەرکردنی پرسیارەکان</p>
-            <button class="btn" onclick="openSubject('بیرکاری')">کردنەوە</button>
-        </div>
+  <input
+    class="search"
+    id="search"
+    placeholder="گەڕان بۆ وانە، بابەت یان وشە..."
+    onkeyup="searchContent()"
+  >
+</div>
 
-        <div class="card searchable">
-            <div class="icon">⚛️</div>
-            <h3>فیزیا</h3>
-            <p>یاساکان، فۆرمولەکان و نموونەی پرسیارەکان</p>
-            <button class="btn" onclick="openSubject('فیزیا')">کردنەوە</button>
-        </div>
+<div class="subjects">
 
-        <div class="card searchable">
-            <div class="icon">📐</div>
-            <h3>عەرەبی</h3>
-            <p>ڕێزمان، ئەدەب، شیکردنەوە و پرسیارەکان</p>
-            <button class="btn" onclick="openSubject('عەرەبی')">کردنەوە</button>
-        </div>
+<div class="card">
+<div class="icon">🧪</div>
+<h3>کیمیا</h3>
+<p>پێناسە، یاسا، ڕوونکردنەوە و نموونە.</p>
+<button class="btn" onclick="openSubject('chemistry')">کردنەوە</button>
+</div>
 
-        <div class="card searchable">
-            <div class="icon">🇬🇧</div>
-            <h3>English GB</h3>
-            <p>Grammar، Vocabulary، Exercises و Reading</p>
-            <button class="btn" onclick="openSubject('English')">کردنەوە</button>
-        </div>
+<div class="card">
+<div class="icon">⚛️</div>
+<h3>فیزیا</h3>
+<p>یاساکان، پێناسەکان و چارەسەری پرسیار.</p>
+<button class="btn" onclick="openSubject('physics')">کردنەوە</button>
+</div>
 
-        <div class="card searchable">
-            <div class="icon">🌿</div>
-            <h3>زیندەزانی</h3>
-            <p>وانەکان، پێناسەکان، وێنە و پرسیارەکان</p>
-            <button class="btn" onclick="openSubject('زیندەزانی')">کردنەوە</button>
-        </div>
+<div class="card">
+<div class="icon">📐</div>
+<h3>بیرکاری</h3>
+<p>فۆرمولا، نموونە و ڕاهێنان.</p>
+<button class="btn" onclick="openSubject('math')">کردنەوە</button>
+</div>
 
-    </div>
+<div class="card">
+<div class="icon">🧬</div>
+<h3>زیندەزانی</h3>
+<p>بابەتە گرنگەکان و پێناسە زانستییەکان.</p>
+<button class="btn" onclick="openSubject('biology')">کردنەوە</button>
+</div>
 
+<div class="card">
+<div class="icon">🇬🇧</div>
+<h3>English</h3>
+<p>Grammar، Vocabulary، Reading و Exercises.</p>
+<button class="btn" onclick="openSubject('english')">کردنەوە</button>
+</div>
 
-    <div class="tools">
-
-        <div class="tool" onclick="openTool('AI Tutor')">
-            <div class="icon">🤖</div>
-            <h3>AI Tutor</h3>
-            <p>یاریدەدەری زیرەک بۆ فێربوون</p>
-        </div>
-
-        <div class="tool" onclick="openTool('Progress')">
-            <div class="icon">📊</div>
-            <h3>Progress</h3>
-            <p>شوێنکەوتنی پێشکەوتنت</p>
-        </div>
-
-        <div class="tool" onclick="openTool('Flashcards')">
-            <div class="icon">🃏</div>
-            <h3>Flashcards</h3>
-            <p>کارتەکانی بیرخستنەوە</p>
-        </div>
-
-        <div class="tool" onclick="openTool('Exam')">
-            <div class="icon">📝</div>
-            <h3>Exam</h3>
-            <p>تاقیکردنەوە و پرسیارەکان</p>
-        </div>
-
-        <div class="tool" onclick="openTool('PDF Library')">
-            <div class="icon">📚</div>
-            <h3>PDF Library</h3>
-            <p>کتێب و پەڕگەکانی PDF</p>
-        </div>
-
-    </div>
-
-</main>
-
-
-<footer>
-    Grade 12 Study Hub — Kurdistan 2026 ©
-</footer>
-
-
-<div class="modal" id="modal">
-
-    <div class="modal-box">
-
-        <button class="close" onclick="closeModal()">×</button>
-
-        <h2 id="modalTitle"></h2>
-
-        <div id="modalContent"></div>
-
-    </div>
+<div class="card">
+<div class="icon">📖</div>
+<h3>عەرەبی</h3>
+<p>ڕێزمان، دەق و ڕاهێنان.</p>
+<button class="btn" onclick="openSubject('arabic')">کردنەوە</button>
+</div>
 
 </div>
 
+<div class="tools">
+
+<div class="tool" onclick="openSubject('exam')">
+<h3>📝 Exam</h3>
+<p>تاقیکردنەوەی خۆکار</p>
+</div>
+
+<div class="tool" onclick="alert('ئەم بەشە لە وەشانی داهاتوودا زیاد دەکرێت.')">
+<h3>🃏 Flashcards</h3>
+<p>کارتەکانی بیرخستنەوە</p>
+</div>
+
+<div class="tool" onclick="alert('ئەم بەشە لە وەشانی داهاتوودا زیاد دەکرێت.')">
+<h3>📊 Progress</h3>
+<p>شوێنکەوتنی پێشکەوتن</p>
+</div>
+
+<div class="tool" onclick="alert('AI Tutor لە قۆناغی داهاتوودا بەستەر دەکرێت.')">
+<h3>🤖 AI Tutor</h3>
+<p>یاریدەدەری زیرەکی خوێندن</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CHEMISTRY -->
+
+<section id="chemistry" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>🧪 کیمیا</h2>
+<p>بنەما و بابەتە سەرەکییەکانی کیمیا</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. پێناسەی کیمیا</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>پێناسە:</b>
+کیمیا زانستی لێکۆڵینەوەی مادە، تایبەتمەندییەکانی مادە و گۆڕانکارییەکانیە.
+</div>
+
+<div class="example">
+<b>نموونە:</b>
+گۆڕینی ئاو بۆ بەستەڵک گۆڕانکارییەکی فیزیکییە، بەڵام سووتانی مادە گۆڕانکارییەکی کیمیاییە.
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. مادە</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>پێناسە:</b>
+مادە هەر شتێکە کە شوێنێک داگیر دەکات و کێشی هەیە.
+</div>
+
+<p>مادە بە شێوە سەرەکییەکانی جامد، شلە و گاز دەبینرێت.</p>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٣. گۆڕانکارییەکان</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>گۆڕانکاریی فیزیکی:</b>
+گۆڕانێکە کە جۆری مادەکە ناگۆڕێت.
+</div>
+
+<div class="definition">
+<b>گۆڕانکاریی کیمیایی:</b>
+گۆڕانێکە کە مادەی نوێ دروست دەکات.
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- PHYSICS -->
+
+<section id="physics" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>⚛️ فیزیا</h2>
+<p>بنەما و یاساکانی فیزیا</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. خێرایی</button>
+<div class="topic-content">
+ <div class="definition">
+<b>پێناسە:</b>
+خێرایی بریتییە لە بڕی دووریی بڕاوە لە یەکەی کاتدا.
+</div>
+
+<div class="formula">
+v = d / t
+</div>
+
+<div class="example">
+<b>نموونە:</b>
+ئەگەر ئۆتۆمبێلێک 100 m لە 20 s ببڕێت:
+<br>
+v = 100 / 20 = 5 m/s
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. یاسای دووەمی نیوتن</button>
+<div class="topic-content">
+
+<div class="definition">
+هێزی کۆیی لەسەر جەستەیەک یەکسانە بە کێش × خێرایی گۆڕان.
+</div>
+
+<div class="formula">
+F = m × a
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- MATH -->
+
+<section id="math" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>📐 بیرکاری</h2>
+<p>فۆرمولا و بنەماکانی بیرکاری</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. هاوکێشە</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>پێناسە:</b>
+هاوکێشە بریتییە لە یەکسانییەک کە تێیدا بڕێکی نەزانراو هەیە.
+</div>
+
+<div class="formula">
+ax + b = 0
+</div>
+
+<div class="example">
+<b>نموونە:</b>
+2x + 4 = 10
+<br>
+2x = 6
+<br>
+x = 3
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. دووجایەتی</button>
+<div class="topic-content">
+
+<div class="formula">
+ax² + bx + c = 0
+</div>
+
+<div class="definition">
+لە هاوکێشەی دووجایەتی‌دا توانای گەورەترین بڕ ٢ ـە.
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- BIOLOGY -->
+
+<section id="biology" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>🧬 زیندەزانی</h2>
+<p>بنەما و پێناسە زانستییەکان</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. خانە</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>پێناسە:</b>
+خانە بنەڕەتیترین یەکەی ژیانە و هەموو زیندەوەرێک لە یەک یان زیاتر خانە پێک هاتووە.
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. DNA</button>
+<div class="topic-content">
+
+<div class="definition">
+DNA مادەی ژینەتیکییە کە زانیارییە ژینەتییکییەکانی زیندەوەر هەڵدەگرێت.
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- ENGLISH -->
+
+<section id="english" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>🇬🇧 English</h2>
+<p>Grammar • Vocabulary • Reading • Exercises</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. Present Simple</button>
+<div class="topic-content">
+
+<div class="definition">
+<b>Usage:</b>
+Present Simple is used for habits, routines and general facts.
+</div>
+
+<div class="example">
+<b>Example:</b><br>
+I study every day.<br>
+She goes to school every morning.
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. Vocabulary</button>
+<div class="topic-content">
+
+<p><b>Important:</b> لە وەشانی داهاتوودا وشەکانی هەر یونیت بە مانا و نموونە زیاد دەکرێن.</p>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- ARABIC -->
+
+<section id="arabic" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>📖 عەرەبی</h2>
+<p>ڕێزمان و ڕاهێنان</p>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">١. الجملة الاسمية</button>
+<div class="topic-content">
+
+<div class="definition">
+الجملة الاسمية هي الجملة التي تبدأ باسم، وتتكون غالباً من مبتدأ وخبر.
+</div>
+
+<div class="example">
+مثال: الطالبُ مجتهدٌ.
+</div>
+
+</div>
+</div>
+
+<div class="topic">
+<button onclick="toggleTopic(this)">٢. الجملة الفعلية</button>
+<div class="topic-content">
+
+<div class="definition">
+الجملة الفعلية هي الجملة التي تبدأ بفعل.
+</div>
+
+<div class="example">
+مثال: كتبَ الطالبُ الدرسَ.
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<!-- EXAM -->
+
+<section id="exam" class="section">
+
+<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+
+<div class="hero">
+<h2>📝 تاقیکردنەوە</h2>
+<p>خۆت تاقی بکەرەوە</p>
+</div>
+
+<div class="quiz-box">
+
+<h3 id="question">پرسیار</h3>
+
+<div id="options"></div>
+
+<div id="result"></div>
+
+<button class="btn" onclick="nextQuestion()" style="margin-top:15px">
+پرسیاری دواتر →
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+Grade 12 Study Hub — Kurdistan 2026 ©
+</footer>
+
 
 <script>
+ const sections = document.querySelectorAll(".section");
 
-const lessons = {
+function hideAll(){
+  sections.forEach(s => s.classList.remove("active"));
+}
 
-"کیمیا": [
-    ["بەشی یەکەم","پێناسە و بنەما سەرەتاییەکانی بابەتەکە."],
-    ["پێناسەکان","پێناسە گرنگەکان بۆ تێگەیشتن لە وانەکە."],
-    ["یاساکان","یاسا و فۆرمولە گرنگەکان."],
-    ["پرسیارەکان","نموونە پرسیار و ڕێگای چارەسەرکردن."]
-],
+function showHome(){
+  hideAll();
+  document.getElementById("home").classList.add("active");
+  window.scrollTo(0,0);
+}
 
-"بیرکاری": [
-    ["بەشی یەکەم","بنەما و پێناسە سەرەتاییەکان."],
-    ["فۆرمولەکان","فۆرمولە گرنگەکان بۆ چارەسەرکردنی پرسیار."],
-    ["نموونەکان","نموونەی چارەسەرکراو بە هەنگاو."],
-    ["پرسیارەکان","پرسیار بۆ ڕاهێنان."]
-],
+function openSubject(id){
+  hideAll();
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
 
-"فیزیا": [
-    ["بەشی یەکەم","بنەما سەرەتاییەکانی فیزیا."],
-    ["یاساکان","یاسا و فۆرمولە گرنگەکان."],
-    ["فۆرمولەکان","کۆمەڵێک فۆرمولی گرنگ."],
-    ["پرسیارەکان","نموونە و ڕاهێنان."]
-],
+function toggleTopic(button){
+  button.parentElement.classList.toggle("open");
+}
 
-"عەرەبی": [
-    ["بەشی یەکەم","بنەماکانی زمانی عەرەبی."],
-    ["ڕێزمان","ڕێزمان و یاساکانی زمان."],
-    ["ئەدەب","بابەتە ئەدەبییەکان."],
-    ["پرسیارەکان","پرسیار و ڕاهێنان."]
-],
+function searchContent(){
 
-"English": [
-    ["Grammar","Grammar lessons and important rules."],
-    ["Vocabulary","Important vocabulary for Grade 12."],
-    ["Exercises","Practice exercises."],
-    ["Reading","Reading comprehension."]
-],
-[8/26/2026 5:50 AM] Blnd ": "زیندەزانی": [
-    ["بەشی یەکەم","بنەماکانی زیندەزانی."],
-    ["پێناسەکان","پێناسە گرنگەکان."],
-    ["بابەتەکان","بابەتە سەرەکییەکان."],
-    ["پرسیارەکان","پرسیاری ڕاهێنان."]
-]
+  const text =
+    document.getElementById("search").value.toLowerCase();
 
-};
+  document.querySelectorAll(".card").forEach(card => {
 
+    const content = card.innerText.toLowerCase();
 
-function openSubject(subject){
+    card.style.display =
+      content.includes(text) ? "block" : "none";
 
-    document.getElementById("modalTitle").innerText =
-        "📚 " + subject;
-
-    let content = "";
-
-    if(lessons[subject]){
-
-        lessons[subject].forEach(item => {
-
-            content += 
-                <div class="lesson">
-                    <h4>${item[0]}</h4>
-                    <p>${item[1]}</p>
-                    <button class="btn"
-                    onclick="alert('ئەم بەشە بە زوویی پڕ دەکرێتەوە')">
-                    بینین
-                    </button>
-                </div>
-            ;
-
-        });
-
-    }
-
-    document.getElementById("modalContent").innerHTML = content;
-
-    document.getElementById("modal").style.display = "flex";
+  });
 }
 
 
-function openTool(tool){
+/* QUIZ */
 
-    document.getElementById("modalTitle").innerText =
-        "✨ " + tool;
+const questions = [
 
-    let text = "";
+{
+q:"یەکەی خێرایی چییە؟",
+options:["m/s","kg","N","J"],
+answer:0
+},
 
-    if(tool === "AI Tutor"){
-        text = 
-        <div class="lesson">
-            <h4>🤖 AI Tutor</h4>
-            <p>
-            لێرە دەتوانیت پرسیارەکانی خوێندنت بنووسیت
-            و یارمەتی بۆ تێگەیشتن وەربگریت.
-            </p>
-        </div>;
-    }
+{
+q:"فۆرمولای خێرایی کامەیە؟",
+options:["F = ma","v = d/t","P = VI","E = mc²"],
+answer:1
+},
 
-    else if(tool === "Progress"){
-        text = 
-        <div class="lesson">
-            <h4>📊 Progress</h4>
-            <p>پێشکەوتنی خوێندنت لێرە پیشان دەدرێت.</p>
-        </div>;
-    }
+{
+q:"خانە چییە؟",
+options:[
+"بنەڕەتیترین یەکەی ژیان",
+"جۆرێک لە ئاو",
+"مادەیەکی کیمیایی",
+"جۆرێک لە وزە"
+],
+answer:0
+},
 
-    else if(tool === "Flashcards"){
-        text = 
-        <div class="lesson">
-            <h4>🃏 Flashcards</h4>
-            <p>کارتەکانی بیرخستنەوە بۆ پێداچوونەوە.</p>
-        </div>;
-    }
-
-    else if(tool === "Exam"){
-        text = 
-        <div class="lesson">
-            <h4>📝 Exam</h4>
-            <p>تاقیکردنەوەکانی پۆلی ١٢ لێرە دەکرێن.</p>
-        </div>;
-    }
-
-    else if(tool === "PDF Library"){
-        text = 
-        <div class="lesson">
-            <h4>📚 PDF Library</h4>
-            <p>کتێب و پەڕگەکانی PDF لێرە زیاد دەکرێن.</p>
-        </div>;
-    }
-
-    document.getElementById("modalContent").innerHTML = text;
-
-    document.getElementById("modal").style.display = "flex";
+{
+q:"Present Simple بۆ چی بەکاردێت؟",
+options:[
+"کارێکی ڕابردوو",
+"ڕووداوێکی خەیاڵی",
+"عادت و ڕاستییە گشتییەکان",
+"تەنها بۆ داهاتوو"
+],
+answer:2
 }
 
+];
 
-function closeModal(){
-    document.getElementById("modal").style.display = "none";
+let currentQuestion=0;
+let score=0;
+
+function loadQuestion(){
+
+  const q=questions[currentQuestion];
+
+  document.getElementById("question").innerText =
+    (currentQuestion+1)+". "+q.q;
+
+  const options=document.getElementById("options");
+
+  options.innerHTML="";
+
+  q.options.forEach((option,index)=>{
+
+    const btn=document.createElement("button");
+
+    btn.className="option";
+    btn.innerText=option;
+
+    btn.onclick=function(){
+
+      if(index===q.answer){
+        score++;
+        document.getElementById("result").innerText="✅ وەڵامی ڕاستە!";
+      }else{
+        document.getElementById("result").innerText=
+          "❌ هەڵەیە. وەڵامی ڕاست: "+q.options[q.answer];
+      }
+
+      document
+        .querySelectorAll(".option")
+        .forEach(x=>x.disabled=true);
+
+    };
+
+    options.appendChild(btn);
+
+  });
+
+  document.getElementById("result").innerText="";
 }
 
+function nextQuestion(){
 
-window.onclick = function(event){
+  currentQuestion++;
 
-    const modal = document.getElementById("modal");
+  if(currentQuestion>=questions.length){
 
-    if(event.target === modal){
-        closeModal();
-    }
+    document.getElementById("question").innerText=
+      "🎉 تاقیکردنەوە تەواو بوو!";
 
+    document.getElementById("options").innerHTML="";
+
+    document.getElementById("result").innerText=
+      "ئەنجام: "+score+" لە "+questions.length;
+
+    currentQuestion=0;
+    score=0;
+
+    return;
+  }
+
+  loadQuestion();
 }
 
-
-function searchCards(){
-
-    const input =
-        document.getElementById("search")
-        .value
-        .toLowerCase();
-
-    const cards =
-        document.querySelectorAll(".searchable");
-
-    cards.forEach(card => {
-
-        const text =
-            card.innerText.toLowerCase();
-
-        card.style.display =
-            text.includes(input)
-            ? "block"
-            : "none";
-
-    });
-
-}
+loadQuestion();
 
 </script>
 
