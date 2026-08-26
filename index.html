@@ -70,35 +70,381 @@ footer{background:#0d1424;color:#fff;padding:40px 20px;text-align:center}
 <footer><h2>📚 KurdStudy</h2><p>Grade 12 Scientific — Kurdistan</p><p>Created & Managed by <strong>Blnd Bashar</strong></p><p>© 2026 KurdStudy. All Rights Reserved.</p></footer>
 
 <div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
- <script>
-const lessons={
-chemistry:{title:"🧪 Chemistry — کیمیا",text:"<p>کیمیا زانستی خوێندنەوەی مادە، پێکهاتە، تایبەتمەندی و گۆڕانکارییەکانیە.</p><div class='term'><b>Matter — مادە</b><br>Everything that has mass and occupies space.<br>هەر شتێکە کە کێشی هەبێت و شوێن داگیر بکات.</div><div class='term'><b>Atom — ئەتم</b><br>The smallest unit of an element that retains its chemical properties.<br>بچووکترین یەکەی توخمە کە تایبەتمەندییە کیمیاییەکانی خۆی دەپارێزێت.</div>"},
-physics:{title:"⚛️ Physics — فیزیا",text:"<p>فیزیا یاسا و پدیده‌کانی سروشت وەک جوڵە، وزە و هێز دەخوێنێت.</p><div class='term'><b>Force — هێز</b><br>A push or pull that can change the motion of an object.<br>پاڵنان یان ڕاکێشانێکە کە دەتوانێت جوڵەی شتێک بگۆڕێت.</div><div class='term'><b>Energy — وزە</b><br>The ability to do work.<br>توانای ئەنجامدانی کارە.</div>"},
-math:{title:"📐 Mathematics — بیرکاری",text:"<p>بیرکاری پەیوەندی نێوان ژمارە، یاسا، هێڵکاری و چارەسەرکردنی کێشەکانە.</p><div class='term'><b>Equation — هاوکێشە</b><br>A mathematical statement showing that two expressions are equal.<br>دەربڕینێکی بیرکارییە کە یەکسانی دوو دەربڕین پیشان دەدات.</div><div class='term'><b>Example</b><br>2x + 4 = 10<br>2x = 6<br>x = 3</div>"},
-biology:{title:"🧬 Biology — زیندەزانی",text:"<p>زیندەزانی زانستی خوێندنی ژیانداران و پرۆسەکانی ژیانە.</p><div class='term'><b>Cell — خانە</b><br>The basic structural and functional unit of life.<br>بنەڕەتیترین یەکەی پێکهاتە و کارکردنی ژیانە.</div><div class='term'><b>DNA</b><br>The molecule that carries genetic information.<br>مولیکولێکە کە زانیارییە وەراثییەکان هەڵدەگرێت.</div>"},
-english:{title:"🇬🇧 English — ئینگلیزی",text:"<div class='term'><b>Vocabulary — وشەسازی</b><br>Improve your vocabulary by learning words with their Kurdish meanings.<br>وشەکان لەگەڵ واتای کوردییان فێربە.</div><div class='term'><b>Important — گرنگ</b><br>Meaning: گرنگ<br>Example: This is an important lesson.<br>ئەمە وانەیەکی گرنگە.</div><div class='term'><b>Achievement — دەستکەوت</b><br>Meaning: دەستکەوت / سەرکەوتن</div>"},
-kurdish:{title:"📖 Kurdish — کوردی",text:"<p>بەشی کوردی بۆ خوێندنەوە، تێگەیشتن، ڕێزمان و پرسیارەکانی تاقیکردنەوە.</p><div class='term'><b>تێگەیشتن لە دەق</b><br>سەرەتا دەقەکە بە وردی بخوێنەوە، پاشان بیرۆکە سەرەکییەکان دیاری بکە.</div>"}
+  <script>
+const lessons = {
+  chemistry: {
+    title: "🧪 Chemistry — کیمیا",
+    text: 
+      <h2>Chemistry — کیمیا</h2>
+      <p>کیمیا زانستی خوێندنەوەی مادە، پێکهاتە، تایبەتمەندی و گۆڕانکارییەکانیە.</p>
+
+      <div class="term">
+        <b>Matter — مادە</b><br>
+        Everything that has mass and occupies space.<br>
+        هەر شتێکە کە کێشی هەبێت و شوێن داگیر بکات.
+      </div>
+
+      <div class="term">
+        <b>Atom — ئەتم</b><br>
+        The smallest unit of an element that retains its chemical properties.<br>
+        بچووکترین یەکەی توخمە کە تایبەتمەندییە کیمیاییەکانی خۆی دەپارێزێت.
+      </div>
+    
+  },
+
+  physics: {
+    title: "⚛️ Physics — فیزیا",
+    text: 
+      <h2>Physics — فیزیا</h2>
+      <p>فیزیا یاسا و پدیده‌کانی سروشت وەک جوڵە، وزە و هێز دەخوێنێت.</p>
+
+      <div class="term">
+        <b>Force — هێز</b><br>
+        A push or pull that can change the motion of an object.<br>
+        پاڵنان یان ڕاکێشانێکە کە دەتوانێت جوڵەی شتێک بگۆڕێت.
+      </div>
+
+      <div class="term">
+        <b>Energy — وزە</b><br>
+        The ability to do work.<br>
+        توانای ئەنجامدانی کارە.
+      </div>
+    
+  },
+
+  math: {
+    title: "📐 Mathematics — بیرکاری",
+    text: 
+      <h2>Mathematics — بیرکاری</h2>
+      <p>بیرکاری پەیوەندی نێوان ژمارە، یاسا، هێڵکاری و چارەسەرکردنی کێشەکانە.</p>
+
+      <div class="term">
+        <b>Equation — هاوکێشە</b><br>
+        A mathematical statement showing that two expressions are equal.<br>
+        دەربڕینێکی بیرکارییە کە یەکسانی دوو دەربڕین پیشان دەدات.
+      </div>
+
+      <div class="term">
+        <b>Example — نموونە</b><br>
+        2x + 4 = 10<br>
+        2x = 6<br>
+        x = 3
+      </div>
+    
+  },
+
+  biology: {
+    title: "🧬 Biology — زیندەزانی",
+    text: 
+      <h2>Biology — زیندەزانی</h2>
+      <p>زیندەزانی زانستی خوێندنی ژیانداران و پرۆسەکانی ژیانە.</p>
+
+      <div class="term">
+        <b>Cell — خانە</b><br>
+        The basic structural and functional unit of life.<br>
+        بنەڕەتیترین یەکەی پێکهاتە و کارکردنی ژیانە.
+      </div>
+
+      <div class="term">
+        <b>DNA</b><br>
+        The molecule that carries genetic information.<br>
+        مولیکولێکە کە زانیارییە وەراثییەکان هەڵدەگرێت.
+      </div>
+    
+  },
+
+  english: {
+    title: "🇬🇧 English — ئینگلیزی",
+    text: 
+      <h2>English — ئینگلیزی</h2>
+
+      <div class="term">
+        <b>Vocabulary — وشەسازی</b><br>
+        Improve your vocabulary by learning words with their Kurdish meanings.<br>
+        وشەکان لەگەڵ واتای کوردییان فێربە.
+      </div>
+
+      <div class="term">
+        <b>Important — گرنگ</b><br>
+        Meaning: گرنگ<br>
+        Example: This is an important lesson.<br>
+        ئەمە وانەیەکی گرنگە.
+      </div>
+
+      <div class="term">
+        <b>Achievement — دەستکەوت</b><br>
+        Meaning: دەستکەوت / سەرکەوتن
+      </div>
+    
+  },
+
+  kurdish: {
+    title: "📖 Kurdish — کوردی",
+    text: 
+      <h2>کوردی</h2>
+      <p>بەشی کوردی بۆ خوێندنەوە، تێگەیشتن، ڕێزمان و پرسیارەکانی تاقیکردنەوە.</p>
+
+      <div class="term">
+        <b>تێگەیشتن لە دەق</b><br>
+        سەرەتا دەقەکە بە وردی بخوێنەوە، پاشان بیرۆکە سەرەکییەکان دیاری بکە.
+      </div>
+    
+  }
 };
 
-function openLesson(id){const x=lessons[id];if(!x)return;document.getElementById("modalContent").innerHTML=<h1>${x.title}</h1><br>${x.text}<br><button class="btn" onclick="markComplete('${id}')">✅ وانەکە تەواو کردم</button>;document.getElementById("modal").classList.add("show")}
-function closeModal(){document.getElementById("modal").classList.remove("show")}
-function showSection(id){document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}
-function home(){window.scrollTo({top:0,behavior:"smooth"})}
-function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("dark",document.body.classList.contains("dark"))}
-if(localStorage.getItem("dark")==="true")document.body.classList.add("dark");
+function openLesson(id) {
+  const lesson = lessons[id];
 
-function searchSite(){const q=document.getElementById("searchInput").value.trim().toLowerCase();if(!q){alert("تکایە وشەیەک بنووسە بۆ گەڕان.");return}const found=Object.keys(lessons).filter(k=>(lessons[k].title+" "+lessons[k].text).toLowerCase().includes(q));document.getElementById("modalContent").innerHTML=<h2>🔎 ئەنجامی گەڕان</h2><br>${found.length?found.map(k=><button class="result" onclick="openLesson('${k}')">📚 ${lessons[k].title}</button>).join(""):"<p>هیچ ئەنجامێک نەدۆزرایەوە.</p>"};document.getElementById("modal").classList.add("show")}
+  if (!lesson) {
+    alert("❌ ئەم وانەیە نەدۆزرایەوە.");
+    return;
+  }
 
-function startQuiz(){document.getElementById("modalContent").innerHTML=<h2>📝 Quick Exam</h2><p>What is the basic unit of life?</p><button class="option" onclick="answer(true)">A) Cell — خانە</button><button class="option" onclick="answer(false)">B) Atom — ئەتم</button><button class="option" onclick="answer(false)">C) Tissue — بافت</button><hr><p>What is Energy?</p><button class="option" onclick="answer(true)">A) Ability to do work</button><button class="option" onclick="answer(false)">B) A type of
- cell</button>;document.getElementById("modal").classList.add("show")}
-function answer(correct){alert(correct?"🎉 ڕاستە! زۆر باش.":"❌ هەڵەیە. دووبارە هەوڵ بدە.")}
-function flashcards(){document.getElementById("modalContent").innerHTML=<h2>🃏 Flashcards</h2><div class="term"><h2>Cell</h2><p>خانە</p></div><div class="term"><h2>Force</h2><p>هێز</p></div><div class="term"><h2>Energy</h2><p>وزە</p></div><div class="term"><h2>Equation</h2><p>هاوکێشە</p></div>;document.getElementById("modal").classList.add("show")}
-function progress(){const c=JSON.parse(localStorage.getItem("completed")||"[]");document.getElementById("modalContent").innerHTML=<h2>📊 Progress</h2><p>وانە تەواوکراوەکان: <b>${c.length}</b> / 6</p><div class="term">پێشکەوتن: <strong>${Math.round(c.length/6*100)}%</strong></div>;document.getElementById("modal").classList.add("show")}
-function markComplete(id){const c=JSON.parse(localStorage.getItem("completed")||"[]");if(!c.includes(id)){c.push(id);localStorage.setItem("completed",JSON.stringify(c))}alert("✅ وانەکە وەک تەواوکراو تۆمارکرا.")}
-function aiTutor(){document.getElementById("modalContent").innerHTML=<h2>🤖 AI Tutor</h2><p>AI Tutor لەم وەشانەدا نموونەییە. بۆ AI ـی ڕاستەقینە پێویستی بە API/Backend هەیە.</p><div class="term"><b>Example:</b><br>Explain photosynthesis in Kurdish.<br><br>پرۆسەی photosynthesis بە کوردی ڕوون بکەوە.</div>;document.getElementById("modal").classList.add("show")}
-function pdfLibrary(){document.getElementById("modalContent").innerHTML=<h2>📄 PDF Library</h2><p>ئەم بەشە بۆ دانانی PDF ـە ڕاستەقینەکان ئامادەیە.</p><div class="term">🧪 Chemistry<br>⚛️ Physics<br>📐 Mathematics<br>🧬 Biology<br>🇬🇧 English<br>📖 Kurdish</div>;document.getElementById("modal").classList.add("show")}
-function showOwner(){document.getElementById("ownerPanel").classList.add("show");document.getElementById("ownerPanel").scrollIntoView({behavior:"smooth"})}
-document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+  document.getElementById("modalContent").innerHTML = 
+    <h1>${lesson.title}</h1>
+    ${lesson.text}
+    <br>
+    <button class="btn" onclick="markComplete('${id}')">
+      ✅ وانەکە تەواو کردم
+    </button>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("show");
+}
+
+function showSection(id) {
+  const section = document.getElementById(id);
+  if (section) {
+    section.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function home() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+
+  localStorage.setItem(
+    "dark",
+    document.body.classList.contains("dark")
+  );
+}
+ if (localStorage.getItem("dark") === "true") {
+  document.body.classList.add("dark");
+}
+
+function searchSite() {
+  const q = document
+    .getElementById("searchInput")
+    .value
+    .trim()
+    .toLowerCase();
+
+  if (!q) {
+    alert("تکایە وشەیەک بنووسە بۆ گەڕان.");
+    return;
+  }
+
+  const found = [];
+
+  Object.keys(lessons).forEach(id => {
+    const lesson = lessons[id];
+
+    if (
+      lesson.title.toLowerCase().includes(q) ||
+      lesson.text.toLowerCase().includes(q)
+    ) {
+      found.push(lesson.title);
+    }
+  });
+
+  document.getElementById("modalContent").innerHTML = 
+    <h2>🔎 ئەنجامی گەڕان</h2>
+    <br>
+    ${
+      found.length
+        ? found.map(x => <p>📚 ${x}</p>).join("")
+        : "<p>هیچ ئەنجامێک نەدۆزرایەوە.</p>"
+    }
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function startQuiz() {
+  document.getElementById("modalContent").innerHTML = 
+    <h2>📝 Quick Exam</h2>
+
+    <p>پرسیار 1: What is the basic unit of life?</p>
+
+    <button class="option" onclick="answer(true)">
+      A) Cell — خانە
+    </button>
+
+    <button class="option" onclick="answer(false)">
+      B) Atom — ئەتم
+    </button>
+
+    <button class="option" onclick="answer(false)">
+      C) Tissue — جۆرە بافت
+    </button>
+
+    <hr>
+
+    <p>پرسیار 2: What is Energy?</p>
+
+    <button class="option" onclick="answer(true)">
+      A) Ability to do work
+    </button>
+
+    <button class="option" onclick="answer(false)">
+      B) A type of cell
+    </button>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function answer(correct) {
+  if (correct) {
+    alert("🎉 ڕاستە! زۆر باش.");
+  } else {
+    alert("❌ هەڵەیە. دووبارە هەوڵ بدە.");
+  }
+}
+
+function flashcards() {
+  document.getElementById("modalContent").innerHTML = 
+    <h2>🃏 Flashcards</h2>
+
+    <div class="term">
+      <h2>Cell</h2>
+      <p>خانە</p>
+    </div>
+
+    <div class="term">
+      <h2>Force</h2>
+      <p>هێز</p>
+    </div>
+
+    <div class="term">
+      <h2>Energy</h2>
+      <p>وزە</p>
+    </div>
+
+    <div class="term">
+      <h2>Equation</h2>
+      <p>هاوکێشە</p>
+    </div>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function progress() {
+  const completed = JSON.parse(
+    localStorage.getItem("completed") || "[]"
+  );
+
+  document.getElementById("modalContent").innerHTML = 
+    <h2>📊 Progress</h2>
+
+    <p>
+      وانە تەواوکراوەکان:
+      <b>${completed.length}</b> / 6
+    </p>
+
+    <div class="term">
+      پێشکەوتن:
+      <strong>${Math.round(completed.length / 6 * 100)}%</strong>
+    </div>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function markComplete(id) {
+  const completed = JSON.parse(
+    localStorage.getItem("completed") || "[]"
+  );
+
+  if (!completed.includes(id)) {
+    completed.push(id);
+
+    localStorage.setItem(
+      "completed",
+      JSON.stringify(completed)
+    );
+  }
+
+  alert("✅ وانەکە وەک تەواوکراو تۆمارکرا.");
+}
+
+function aiTutor() {
+  document.getElementById("modalContent").innerHTML = 
+    <h2>🤖 AI Tutor</h2>
+
+    <p>
+      لە وەشانی داهاتوودا AI Tutor ـەکە بە سیستەمی AI ـی ڕاستەقینە
+      دەبەسترێتەوە بۆ ئەوەی قوتابی پرسیاری وانەکانی بکات.
+    </p>
+
+    <div class="term">
+      <b>نموونە:</b><br>
+      "Explain photosynthesis in Kurdish."<br><br>
+      "پرۆسەی photosynthesis بە کوردی ڕوون بکەوە."
+    </div>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function pdfLibrary() {
+  document.getElementById("modalContent").innerHTML = 
+    <h2>📄 PDF Library</h2>
+
+    <p>
+      لێرەدا دەتوانین PDF ـەکانی هەر وانەیەک زیاد بکەین.
+    </p>
+
+    <div class="term">
+      🧪 Chemistry PDF<br>
+      ⚛️ Physics PDF<br>
+      📐 Mathematics PDF<br>
+      🧬 Biology PDF<br>
+      🇬🇧 English PDF
+    </div>
+
+    <p>
+      PDF ـەکان دەتوانرێن دواتر بە لینک یان فایل لە GitHub زیاد بکرێن.
+    </p>
+  ;
+
+  document.getElementById("modal").classList.add("show");
+}
+
+function showOwner() {
+  const owner = document.getElementById("ownerPanel");
+
+  if (owner) {
+    owner.classList.add("show");
+    owner.scrollIntoView({ behavior: "smooth" });
+  }
+}
+ document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target === this) {
+    closeModal();
+  }
+});
 </script>
 </body>
 </html>
