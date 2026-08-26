@@ -1,243 +1,541 @@
-[8/26/2026 5:34 AM] Blnd ": <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grade 12 Study Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+<title>Grade 12 Study Hub</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Tahoma, Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+    min-height:100vh;
+}
+
+header{
+    background:linear-gradient(135deg,#0757c9,#123b91);
+    color:white;
+    text-align:center;
+    padding:35px 15px 42px;
+}
+
+header h1{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:16px;
+    opacity:.95;
+}
+
+.container{
+    width:92%;
+    max-width:1150px;
+    margin:35px auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.section-title h2{
+    font-size:25px;
+    color:#123b91;
+}
+
+.section-title p{
+    color:#6b7280;
+    margin-top:8px;
+}
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px 20px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,.07);
+    border:1px solid #edf0f5;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.icon{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.card h3{
+    font-size:20px;
+    margin-bottom:9px;
+}
+
+.card p{
+    color:#737b8c;
+    font-size:14px;
+    line-height:1.8;
+    min-height:50px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:17px;
+    background:#0879e8;
+    color:white;
+    padding:10px 25px;
+    border-radius:9px;
+    text-decoration:none;
+    border:none;
+    cursor:pointer;
+    font-size:14px;
+    transition:.2s;
+}
+
+.btn:hover{
+    background:#075ec0;
+}
+
+.tools{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:18px;
+    margin-top:50px;
+}
+
+.tool{
+    background:white;
+    border-radius:16px;
+    padding:24px;
+    text-align:center;
+    box-shadow:0 7px 22px rgba(0,0,0,.06);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.tool:hover{
+    transform:translateY(-4px);
+}
+
+.tool .icon{
+    font-size:34px;
+}
+
+.tool h3{
+    margin-bottom:8px;
+}
+
+.tool p{
+    color:#777;
+    font-size:13px;
+}
+
+footer{
+    margin-top:70px;
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:25px 15px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:1000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-box{
+    background:white;
+    width:100%;
+    max-width:600px;
+    max-height:85vh;
+    overflow:auto;
+    border-radius:20px;
+    padding:28px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    left:18px;
+    top:15px;
+    border:none;
+    background:#eee;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-box h2{
+    color:#123b91;
+    margin-bottom:15px;
+}
+
+.lesson{
+    background:#f5f7fb;
+    padding:15px;
+    margin:10px 0;
+    border-radius:12px;
+}
+
+.lesson h4{
+    margin-bottom:7px;
+}
+
+.search{
+    width:100%;
+    max-width:500px;
+    display:block;
+    margin:0 auto 25px;
+    padding:14px 18px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+    font-size:15px;
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:27px;
     }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #172033;
+    .container{
+        width:94%;
     }
 
-    header {
-      background: #111827;
-      color: white;
-      padding: 25px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .card{
+        padding:20px 15px;
     }
-
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-right: 20px;
-    }
-
-    .hero {
-      padding: 70px 7%;
-      background: linear-gradient(135deg, #172554, #2563eb);
-      color: white;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      font-size: 19px;
-      opacity: .9;
-    }
-
-    .container {
-      width: 86%;
-      max-width: 1200px;
-      margin: 40px auto;
-    }
-
-    .title {
-      font-size: 28px;
-      margin-bottom: 25px;
-    }
-
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 5px 20px rgba(0,0,0,.08);
-      transition: .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-      font-size: 22px;
-    }
-
-    .card p {
-      color: #667085;
-      margin-bottom: 18px;
-      line-height: 1.7;
-    }
-
-    button {
-      border: none;
-      background: #2563eb;
-      color: white;
-      padding: 11px 18px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .features {
-      margin-top: 50px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    .feature {
-      background: white;
-      padding: 25px;
-      border-radius: 15px;
-      text-align: center;
-    }
-
-    footer {
-      margin-top: 60px;
-      background: #111827;
-      color: white;
-      text-align: center;
-      padding: 30px;
-    }
-
-    @media(max-width:600px) {
-      .hero h1 {
-        font-size: 30px;
-      }
-
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">🎓 Grade 12 Study Hub</div>
-
-  <nav>
-    <a href="#subjects">وانەکان</a>
-    <a href="#features">تایبەتمەندییەکان</a>
-  </nav>
+    <h1>Grade 12 — Scientific</h1>
+    <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی - کوردستان</p>
 </header>
-
-<section class="hero">
-  <h1>Grade 12 — Scientific</h1>
-  <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی ـ کوردستان</p>
-</section>
 
 <main class="container">
 
-  <h2 class="title" id="subjects">📚 وانەکان</h2>
-
-  <section class="subjects">
-
-    <div class="card">
-      <h3>🧪 کیمیا</h3>
-      <p>بابەتەکان، پەڕەی خوێندنەوە، پرسیار و تاقیکردنەوە.</p>
-      <button onclick="openSubject('کیمیا')">کردنەوە</button>
+    <div class="section-title">
+        <h2>📚 وانەکان</h2>
+        <p>وانەکەت هەڵبژێرە بۆ دەستپێکردنی خوێندن</p>
     </div>
 
-    <div class="card">
-      <h3>📐 بیرکاری</h3>
-      <p>یاساکان، نموونەی چارەسەرکراو و ڕاهێنان.</p>
-      <button onclick="openSubject('بیرکاری')">کردنەوە</button>
+    <input
+        class="search"
+        id="search"
+        type="text"
+        placeholder="🔎 گەڕان لە وانەکان..."
+        onkeyup="searchCards()"
+    >
+
+    <div class="subjects">
+[8/26/2026 5:50 AM] Blnd ": <div class="card searchable">
+            <div class="icon">🧪</div>
+            <h3>کیمیا</h3>
+            <p>وانەکانی کیمیا، یاساکان، پێناسەکان و پرسیارەکان</p>
+            <button class="btn" onclick="openSubject('کیمیا')">کردنەوە</button>
+        </div>
+
+        <div class="card searchable">
+            <div class="icon">📐</div>
+            <h3>بیرکاری</h3>
+            <p>فۆرمول، یاسا، نموونە و چارەسەرکردنی پرسیارەکان</p>
+            <button class="btn" onclick="openSubject('بیرکاری')">کردنەوە</button>
+        </div>
+
+        <div class="card searchable">
+            <div class="icon">⚛️</div>
+            <h3>فیزیا</h3>
+            <p>یاساکان، فۆرمولەکان و نموونەی پرسیارەکان</p>
+            <button class="btn" onclick="openSubject('فیزیا')">کردنەوە</button>
+        </div>
+
+        <div class="card searchable">
+            <div class="icon">📐</div>
+            <h3>عەرەبی</h3>
+            <p>ڕێزمان، ئەدەب، شیکردنەوە و پرسیارەکان</p>
+            <button class="btn" onclick="openSubject('عەرەبی')">کردنەوە</button>
+        </div>
+
+        <div class="card searchable">
+            <div class="icon">🇬🇧</div>
+            <h3>English GB</h3>
+            <p>Grammar، Vocabulary، Exercises و Reading</p>
+            <button class="btn" onclick="openSubject('English')">کردنەوە</button>
+        </div>
+
+        <div class="card searchable">
+            <div class="icon">🌿</div>
+            <h3>زیندەزانی</h3>
+            <p>وانەکان، پێناسەکان، وێنە و پرسیارەکان</p>
+            <button class="btn" onclick="openSubject('زیندەزانی')">کردنەوە</button>
+        </div>
+
     </div>
 
-    <div class="card">
-      <h3>⚛️ فیزیا</h3>
-      <p>فۆرمولەکان، ڕوونکردنەوە و پرسیارەکان.</p>
-      <button onclick="openSubject('فیزیا')">کردنەوە</button>
+
+    <div class="tools">
+
+        <div class="tool" onclick="openTool('AI Tutor')">
+            <div class="icon">🤖</div>
+            <h3>AI Tutor</h3>
+            <p>یاریدەدەری زیرەک بۆ فێربوون</p>
+        </div>
+
+        <div class="tool" onclick="openTool('Progress')">
+            <div class="icon">📊</div>
+            <h3>Progress</h3>
+            <p>شوێنکەوتنی پێشکەوتنت</p>
+        </div>
+
+        <div class="tool" onclick="openTool('Flashcards')">
+            <div class="icon">🃏</div>
+            <h3>Flashcards</h3>
+            <p>کارتەکانی بیرخستنەوە</p>
+        </div>
+
+        <div class="tool" onclick="openTool('Exam')">
+            <div class="icon">📝</div>
+            <h3>Exam</h3>
+            <p>تاقیکردنەوە و پرسیارەکان</p>
+        </div>
+
+        <div class="tool" onclick="openTool('PDF Library')">
+            <div class="icon">📚</div>
+            <h3>PDF Library</h3>
+            <p>کتێب و پەڕگەکانی PDF</p>
+        </div>
+
     </div>
-
-    <div class="card">
-      <h3>📖 عەرەبی</h3>
-      <p>ڕێزمان، ئەدەب، دەق و پرسیارەکانی تاقیکردنەوە.</p>
-      <button onclick="openSubject('عەرەبی')">کردنەوە</button>
-    </div>
-
-    <div class="card">
-      <h3>🇬🇧 ئینگلیزی</h3>
-      <p>Grammar، Vocabulary، Reading و Exercises.</p>
-      <button onclick="openSubject('ئینگلیزی')">کردنەوە</button>
-    </div>
-
-    <div class="card">
-      <h3>🌿 زیندەزانی</h3>
-      <p>بابەتەکان و پرسیارەکانی پۆلی ١٢ی زانستی.</p>
-      <button onclick="openSubject('زیندەزانی')">کردنەوە</button>
-    </div>
-
-  </section>
-
-  <section class="features" id="features">
-[8/26/2026 5:34 AM] Blnd ": <div class="feature">
-      <h3>📝 Exam</h3>
-      <p>تاقیکردنەوە و پرسیارەکان</p>
-    </div>
-
-    <div class="feature">
-      <h3>🃏 Flashcards</h3>
-      <p>کارتەکانی بیرخستنەوە</p>
-    </div>
-
-    <div class="feature">
-      <h3>📊 Progress</h3>
-      <p>شوێنکەوتنی پێشکەوتنت</p>
-    </div>
-
-    <div class="feature">
-      <h3>🤖 AI Tutor</h3>
-      <p>یاریدەدەری زیرەکی خوێندن</p>
-    </div>
-
-    <div class="feature">
-      <h3>📄 PDF Library</h3>
-      <p>کتێب و مەلزەمەکان</p>
-    </div>
-
-  </section>
 
 </main>
 
+
 <footer>
-  <p>© 2026 Grade 12 Study Hub — Kurdistan</p>
+    Grade 12 Study Hub — Kurdistan 2026 ©
 </footer>
 
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
 <script>
-  function openSubject(subject) {
-    alert("بەشی " + subject + " بە زوویی زیاد دەکرێت.");
-  }
+
+const lessons = {
+
+"کیمیا": [
+    ["بەشی یەکەم","پێناسە و بنەما سەرەتاییەکانی بابەتەکە."],
+    ["پێناسەکان","پێناسە گرنگەکان بۆ تێگەیشتن لە وانەکە."],
+    ["یاساکان","یاسا و فۆرمولە گرنگەکان."],
+    ["پرسیارەکان","نموونە پرسیار و ڕێگای چارەسەرکردن."]
+],
+
+"بیرکاری": [
+    ["بەشی یەکەم","بنەما و پێناسە سەرەتاییەکان."],
+    ["فۆرمولەکان","فۆرمولە گرنگەکان بۆ چارەسەرکردنی پرسیار."],
+    ["نموونەکان","نموونەی چارەسەرکراو بە هەنگاو."],
+    ["پرسیارەکان","پرسیار بۆ ڕاهێنان."]
+],
+
+"فیزیا": [
+    ["بەشی یەکەم","بنەما سەرەتاییەکانی فیزیا."],
+    ["یاساکان","یاسا و فۆرمولە گرنگەکان."],
+    ["فۆرمولەکان","کۆمەڵێک فۆرمولی گرنگ."],
+    ["پرسیارەکان","نموونە و ڕاهێنان."]
+],
+
+"عەرەبی": [
+    ["بەشی یەکەم","بنەماکانی زمانی عەرەبی."],
+    ["ڕێزمان","ڕێزمان و یاساکانی زمان."],
+    ["ئەدەب","بابەتە ئەدەبییەکان."],
+    ["پرسیارەکان","پرسیار و ڕاهێنان."]
+],
+
+"English": [
+    ["Grammar","Grammar lessons and important rules."],
+    ["Vocabulary","Important vocabulary for Grade 12."],
+    ["Exercises","Practice exercises."],
+    ["Reading","Reading comprehension."]
+],
+[8/26/2026 5:50 AM] Blnd ": "زیندەزانی": [
+    ["بەشی یەکەم","بنەماکانی زیندەزانی."],
+    ["پێناسەکان","پێناسە گرنگەکان."],
+    ["بابەتەکان","بابەتە سەرەکییەکان."],
+    ["پرسیارەکان","پرسیاری ڕاهێنان."]
+]
+
+};
+
+
+function openSubject(subject){
+
+    document.getElementById("modalTitle").innerText =
+        "📚 " + subject;
+
+    let content = "";
+
+    if(lessons[subject]){
+
+        lessons[subject].forEach(item => {
+
+            content += 
+                <div class="lesson">
+                    <h4>${item[0]}</h4>
+                    <p>${item[1]}</p>
+                    <button class="btn"
+                    onclick="alert('ئەم بەشە بە زوویی پڕ دەکرێتەوە')">
+                    بینین
+                    </button>
+                </div>
+            ;
+
+        });
+
+    }
+
+    document.getElementById("modalContent").innerHTML = content;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+
+function openTool(tool){
+
+    document.getElementById("modalTitle").innerText =
+        "✨ " + tool;
+
+    let text = "";
+
+    if(tool === "AI Tutor"){
+        text = 
+        <div class="lesson">
+            <h4>🤖 AI Tutor</h4>
+            <p>
+            لێرە دەتوانیت پرسیارەکانی خوێندنت بنووسیت
+            و یارمەتی بۆ تێگەیشتن وەربگریت.
+            </p>
+        </div>;
+    }
+
+    else if(tool === "Progress"){
+        text = 
+        <div class="lesson">
+            <h4>📊 Progress</h4>
+            <p>پێشکەوتنی خوێندنت لێرە پیشان دەدرێت.</p>
+        </div>;
+    }
+
+    else if(tool === "Flashcards"){
+        text = 
+        <div class="lesson">
+            <h4>🃏 Flashcards</h4>
+            <p>کارتەکانی بیرخستنەوە بۆ پێداچوونەوە.</p>
+        </div>;
+    }
+
+    else if(tool === "Exam"){
+        text = 
+        <div class="lesson">
+            <h4>📝 Exam</h4>
+            <p>تاقیکردنەوەکانی پۆلی ١٢ لێرە دەکرێن.</p>
+        </div>;
+    }
+
+    else if(tool === "PDF Library"){
+        text = 
+        <div class="lesson">
+            <h4>📚 PDF Library</h4>
+            <p>کتێب و پەڕگەکانی PDF لێرە زیاد دەکرێن.</p>
+        </div>;
+    }
+
+    document.getElementById("modalContent").innerHTML = text;
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+
+
+window.onclick = function(event){
+
+    const modal = document.getElementById("modal");
+
+    if(event.target === modal){
+        closeModal();
+    }
+
+}
+
+
+function searchCards(){
+
+    const input =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const cards =
+        document.querySelectorAll(".searchable");
+
+    cards.forEach(card => {
+
+        const text =
+            card.innerText.toLowerCase();
+
+        card.style.display =
+            text.includes(input)
+            ? "block"
+            : "none";
+
+    });
+
+}
+
 </script>
 
 </body>
