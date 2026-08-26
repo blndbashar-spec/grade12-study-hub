@@ -1,450 +1,76 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="KurdStudy — پلاتفۆرمی خوێندنی پۆلی 12 زانستی">
 <title>KurdStudy | Grade 12 Scientific</title>
-<meta name="description" content="KurdStudy - پلاتفۆرمی خوێندنی پۆلی 12 زانستی.">
-<meta name="author" content="Blnd Bashar">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,"Noto Sans Arabic",sans-serif;background:#f5f7fb;color:#172033;line-height:1.8;transition:.3s}
-body.dark{background:#101522;color:#eef3ff}
-button,input{font-family:inherit}button{cursor:pointer;border:0}a{text-decoration:none;color:inherit}
-header{background:linear-gradient(135deg,#0759d9,#143b91);color:#fff;padding:18px 6%;position:sticky;top:0;z-index:1000;box-shadow:0 5px 25px #0002}
-.nav{max-width:1250px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:25px;font-weight:900}.logo span{color:#8bd3ff}
-.navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks button{background:#ffffff18;color:#fff;padding:8px 13px;border-radius:10px}
-.hero{background:linear-gradient(135deg,#0759d9,#173579);color:#fff;padding:75px 6% 95px;text-align:center}.hero h1{font-size:clamp(38px,6vw,65px)}.hero h2{font-size:20px;font-weight:400;opacity:.9}.hero p{max-width:800px;margin:18px auto;opacity:.92}
-.search{max-width:750px;margin:28px auto 0;display:flex;background:#fff;padding:7px;border-radius:18px;box-shadow:0 15px 40px #0003}.search input{flex:1;border:0;outline:0;padding:14px;font-size:17px;color:#111}.search button{background:#0866df;color:#fff;padding:0 24px;border-radius:13px}
-.container{max-width:1250px;margin:auto;padding:50px 20px}.section-title{text-align:center;margin-bottom:30px}.section-title h2{font-size:34px}.section-title p{opacity:.7}
-.subjects,.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card,.feature,.lesson{background:#fff;border:1px solid #e9edf5;border-radius:22px;padding:25px;box-shadow:0 8px 30px #1c315c12}.dark .card,.dark .feature,.dark .lesson{background:#182033;border-color:#27344e}.card{transition:.25s}.card:hover{transform:translateY(-5px)}.icon{font-size:44px}.card p{opacity:.7;margin:8px 0 15px}.feature{text-align:center}.big{font-size:35px}
-.btn{background:#0866df;color:#fff;padding:10px 18px;border-radius:11px;font-weight:bold}.term{background:#eef6ff;border-right:5px solid #0866df;padding:15px;margin:15px 0;border-radius:10px}.dark .term{background:#202d46}
-.owner{display:none;background:linear-gradient(135deg,#111827,#243b67);color:#fff;padding:30px;border-radius:25px;margin-top:30px}.owner.show{display:block}.owner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px}.owner-box{background:#ffffff12;padding:20px;border-radius:15px}
-.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:3000;padding:20px}.modal.show{display:flex}.modal-box{background:#fff;color:#172033;max-width:800px;width:100%;max-height:90vh;overflow:auto;border-radius:25px;padding:30px}.dark .modal-box{background:#182033;color:#fff}.close{float:left;background:#eee;padding:5px 12px;border-radius:8px}.dark .close{background:#27344e;color:#fff}
-.option,.result{display:block;width:100%;text-align:right;padding:12px;margin:8px 0;background:#fff;border:1px solid #dbe2ef;border-radius:10px}.dark .option,.dark .result{background:#1c2639;color:#fff;border-color:#34425c}.option:hover,.result:hover{border-color:#0866df}
-footer{background:#0d1424;color:#fff;padding:40px 20px;text-align:center}
-@media(max-width:700px){.nav{flex-direction:column}.hero{padding-top:50px}.search{flex-direction:column;gap:7px}.search button{padding:12px}}
+:root{--bg:#f4f7fb;--surface:#fff;--surface2:#eef3f9;--text:#132238;--muted:#65758b;--primary:#1769e0;--primary2:#0d47a1;--accent:#00a884;--danger:#d64545;--border:#dce5ef;--shadow:0 16px 45px rgba(17,35,59,.10);--radius:22px}
+body.dark{--bg:#08111f;--surface:#0f1b2d;--surface2:#14243a;--text:#edf5ff;--muted:#9eb0c7;--primary:#5da2ff;--primary2:#2f7de1;--accent:#31d0a3;--danger:#ff7373;--border:#233852;--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.container{width:min(1180px,calc(100% - 30px));margin:auto}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}.brand-badge{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}.nav-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.nav-btn,.icon-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:9px 13px;border-radius:12px;font-weight:700}.nav-btn:hover,.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.hero{padding:70px 0 45px;background:radial-gradient(circle at 15% 20%,rgba(23,105,224,.18),transparent 32%),radial-gradient(circle at 85% 10%,rgba(0,168,132,.16),transparent 30%)}.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}.kicker{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-weight:800;color:var(--primary)}h1{font-size:clamp(40px,6vw,72px);line-height:1.05;margin:16px 0 14px;letter-spacing:-1px}.hero h1 span{color:var(--primary)}.hero p{font-size:18px;color:var(--muted);max-width:720px}.searchbox{display:flex;gap:9px;margin-top:25px}.searchbox input{flex:1;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--text);padding:15px 17px;border-radius:15px;outline:none}.searchbox input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(23,105,224,.12)}.primary{border:0;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;padding:14px 20px;border-radius:15px;font-weight:900;box-shadow:0 10px 24px rgba(23,105,224,.22)}.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:12px 16px;border-radius:13px;font-weight:800}
+.hero-card{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:25px;box-shadow:var(--shadow)}.hero-card h3{margin-top:0}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--surface2);border-radius:17px;padding:14px;text-align:center}.stat strong{display:block;font-size:25px}section{padding:45px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;font-size:30px}.section-head p{margin:5px 0 0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:21px;box-shadow:0 8px 25px
+rgba(17,35,59,.05);transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.subject-card{min-height:235px;display:flex;flex-direction:column}.subject-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.subject-icon{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--surface2);font-size:28px}.subject-card h3{margin:18px 0 4px;font-size:21px}.subject-card p{color:var(--muted);margin:0 0 15px}.subject-card .card-actions{margin-top:auto;display:flex;gap:8px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.filter{padding:9px 13px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:800}.filter.active{background:var(--primary);color:#fff;border-color:var(--primary)}.panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:23px;box-shadow:var(--shadow)}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tool{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:18px}.tool strong{display:block;font-size:18px;margin-bottom:5px}.tool p{color:var(--muted);margin:0 0 12px;font-size:14px}.progress-wrap{background:var(--surface2);border-radius:999px;height:12px;overflow:hidden}.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:.4s}.detail-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.detail-title{display:flex;align-items:center;gap:14px}.detail-title .subject-icon{width:62px;height:62px}.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.topic{background:var(--surface2);border:1px solid var(--border);border-radius:18px;padding:17px}.topic h4{margin:0 0 7px}.topic p{margin:0;color:var(--muted)}.topic .mini{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:14px}.notice{padding:14px 16px;border-radius:16px;background:rgba(23,105,224,.09);border:1px solid rgba(23,105,224,.2);margin:15px 0}.quiz-card{max-width:800px;margin:auto}.question{font-size:20px;font-weight:900;margin-bottom:14px}.options{display:grid;gap:9px}.option{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:13px 15px;border-radius:13px;text-align:right}.option:hover{border-color:var(--primary)}.option.correct{border-color:var(--accent);background:rgba(0,168,132,.1)}.option.wrong{border-color:var(--danger);background:rgba(214,69,69,.1)}.result{margin-top:15px;padding:14px;border-radius:14px;background:var(--surface2)}.pdf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.pdf-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px}.pdf-card small{color:var(--muted)}.modal{position:fixed;inset:0;background:rgba(2,8,18,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}.modal.show{display:flex}.modal-box{width:min(900px,100%);max-height:88vh;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px;position:relative}.close{position:absolute;left:16px;top:16px;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;width:40px;height:40px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#101a2a;color:#fff;padding:12px 18px;border-radius:14px;z-index:200;transition:.3s;box-shadow:var(--shadow)}.toast.show{transform:translateX(-50%) translateY(0)}.empty{padding:35px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:20px}footer{padding:40px 0;margin-top:35px;border-top:1px solid var(--border);background:var(--surface)}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}footer p{color:var(--muted)}kbd{background:var(--surface2);border:1px solid var(--border);padding:2px 7px;border-radius:7px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:repeat(2,1fr)}.pdf-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.nav{padding:10px 0}.nav-actions .nav-btn{display:none}.hero{padding-top:45px}.searchbox{flex-direction:column}.grid,.topic-grid,.tools,.pdf-grid,.footer-grid{grid-template-columns:1fr}.section-head{display:block}.detail-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="nav">
- <div class="logo">📚 <span>Kurd</span>Study</div>
-<div class="navlinks">
-<button onclick="home()">سەرەتا</button><button onclick="showSection('subjects')">وانەکان</button><button onclick="showSection('tools')">ئامرازەکان</button><button onclick="showOwner()">Owner</button><button onclick="toggleDark()">🌙</button>
-</div></div></header>
-
-<section class="hero" id="home">
-<h1>KurdStudy</h1><h2>Grade 12 — Scientific</h2>
-<p>پلاتفۆرمی خوێندنی پۆلی 12 زانستی بۆ قوتابیانی کوردستان.<br>Learn • Practice • Test • Succeed</p>
-<div class="search"><input id="searchInput" placeholder="گەڕان بۆ وانە، بابەت، وشەی English..." onkeydown="if(event.key==='Enter')searchSite()"><button onclick="searchSite()">🔎 گەڕان</button></div>
-</section>
-
-<section class="container" id="subjects">
-<div class="section-title"><h2>📚 وانەکان</h2><p>هەموو وانە سەرەکییەکانی پۆلی 12 ـی زانستی</p></div>
-<div class="subjects">
-<div class="card"><div class="icon">🧪</div><h3>Chemistry</h3><p>کیمیا — Chemistry</p><button class="btn" onclick="openLesson('chemistry')">کردنەوە</button></div>
-<div class="card"><div class="icon">⚛️</div><h3>Physics</h3><p>فیزیا — Physics</p><button class="btn" onclick="openLesson('physics')">کردنەوە</button></div>
-<div class="card"><div class="icon">📐</div><h3>Mathematics</h3><p>بیرکاری — Mathematics</p><button class="btn" onclick="openLesson('math')">کردنەوە</button></div>
-<div class="card"><div class="icon">🧬</div><h3>Biology</h3><p>زیندەزانی — Biology</p><button class="btn" onclick="openLesson('biology')">کردنەوە</button></div>
-<div class="card"><div class="icon">🇬🇧</div><h3>English</h3><p>English + Kurdish Explanation</p><button class="btn" onclick="openLesson('english')">کردنەوە</button></div>
-<div class="card"><div class="icon">📖</div><h3>Kurdish</h3><p>کوردی — وانە و تێگەیشتن</p><button class="btn" onclick="openLesson('kurdish')">کردنەوە</button></div>
-</div></section>
-
-<section class="container" id="tools">
-<div class="section-title"><h2>🚀 ئامرازەکان</h2><p>هەموو شتێک بۆ خوێندن لە یەک شوێن</p></div>
-<div class="features">
-<div class="feature"><div class="big">📝</div><h3>Exam</h3><p>تاقیکردنەوە</p><button class="btn" onclick="startQuiz()">دەستپێکردن</button></div>
-<div class="feature"><div class="big">🃏</div><h3>Flashcards</h3><p>وشە و بیرۆکە گرنگەکان</p><button class="btn" onclick="flashcards()">کردنەوە</button></div>
-<div class="feature"><div class="big">📊</div><h3>Progress</h3><p>شوێنکەوتنی پێشکەوتن</p><button class="btn" onclick="progress()">بینین</button></div>
-<div class="feature"><div class="big">🤖</div><h3>AI Tutor</h3><p>یارمەتیدەری خوێندن</p><button class="btn" onclick="aiTutor()">کردنەوە</button></div>
-<div class="feature"><div class="big">📄</div><h3>PDF Library</h3><p>کتێب و سەرچاوە</p><button class="btn" onclick="pdfLibrary()">کردنەوە</button></div>
-</div></section>
-
-<section class="container"><div class="lesson"><h2>🎯 KurdStudy</h2><p>سیستەمێکی خوێندنی یەکگرتوو بۆ خوێندن، ڕاهێنان، تاقیکردنەوە و شوێنکەوتنی پێشکەوتن.</p>
-<div class="term"><b>English:</b> Study efficiently<br><b>کوردی:</b> بە شێوەیەکی کاریگەر بخوێنە.</div>
-<div class="term"><b>English:</b> Practice makes progress.<br><b>کوردی:</b> ڕاهێنان دەبێتە هۆی پێشکەوتن.</div></div>
-<div class="owner" id="ownerPanel"><h2>👑 Owner Dashboard</h2><p>Owner: <strong>Blnd Bashar</strong></p><div class="owner-grid">
-<div class="owner-box"><h3>👥 Students</h3><p id="students">0</p></div><div class="owner-box"><h3>📚 Subjects</h3><p>6</p></div><div class="owner-box"><h3>📝 Exams</h3><p>Active</p></div><div class="owner-box"><h3>🌐 Website</h3><p>Public</p></div>
-</div></div></section>
-
-<footer><h2>📚 KurdStudy</h2><p>Grade 12 Scientific — Kurdistan</p><p>Created & Managed by <strong>Blnd Bashar</strong></p><p>© 2026 KurdStudy. All Rights Reserved.</p></footer>
-
-<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
-  <script>
-const lessons = {
-  chemistry: {
-    title: "🧪 Chemistry — کیمیا",
-    text: `
-      <h2>Chemistry — کیمیا</h2>
-      <p>کیمیا زانستی خوێندنەوەی مادە، پێکهاتە، تایبەتمەندی و گۆڕانکارییەکانیە.</p>
-
-      <div class="term">
-        <b>Matter — مادە</b><br>
-        Everything that has mass and occupies space.<br>
-        هەر شتێکە کە کێشی هەبێت و شوێن داگیر بکات.
-      </div>
-
-      <div class="term">
-        <b>Atom — ئەتم</b><br>
-        The smallest unit of an element that retains its chemical properties.<br>
-        بچووکترین یەکەی توخمە کە تایبەتمەندییە کیمیاییەکانی خۆی دەپارێزێت.
-      </div>
-      `
-  },
-
-  physics: {
-    title: "⚛️ Physics — فیزیا",
-    text: `
-      <h2>Physics — فیزیا</h2>
-      <p>فیزیا یاسا و پدیده‌کانی سروشت وەک جوڵە، وزە و هێز دەخوێنێت.</p>
-
-      <div class="term">
-        <b>Force — هێز</b><br>
-        A push or pull that can change the motion of an object.<br>
-        پاڵنان یان ڕاکێشانێکە کە دەتوانێت جوڵەی شتێک بگۆڕێت.
-      </div>
-
-      <div class="term">
-        <b>Energy — وزە</b><br>
-        The ability to do work.<br>
-        توانای ئەنجامدانی کارە.
-      </div>
-      `
-  },
-
-  math: {
-    title: "📐 Mathematics — بیرکاری",
-    text: `
-      <h2>Mathematics — بیرکاری</h2>
-      <p>بیرکاری پەیوەندی نێوان ژمارە، یاسا، هێڵکاری و چارەسەرکردنی کێشەکانە.</p>
-
-      <div class="term">
-        <b>Equation — هاوکێشە</b><br>
-        A mathematical statement showing that two expressions are equal.<br>
-        دەربڕینێکی بیرکارییە کە یەکسانی دوو دەربڕین پیشان دەدات.
-      </div>
-
-      <div class="term">
-        <b>Example — نموونە</b><br>
-        2x + 4 = 10<br>
-        2x = 6<br>
-        x = 3
-      </div>
-      `  
-  },
-
-  biology: {
-    title: "🧬 Biology — زیندەزانی",
-    text: `
-      <h2>Biology — زیندەزانی</h2>
-      <p>زیندەزانی زانستی خوێندنی ژیانداران و پرۆسەکانی ژیانە.</p>
-
-      <div class="term">
-        <b>Cell — خانە</b><br>
-        The basic structural and functional unit of life.<br>
-        بنەڕەتیترین یەکەی پێکهاتە و کارکردنی ژیانە.
-      </div>
-
-      <div class="term">
-        <b>DNA</b><br>
-        The molecule that carries genetic information.<br>
-        مولیکولێکە کە زانیارییە وەراثییەکان هەڵدەگرێت.
-      </div>
-      `
-  },
-
-  english: {
-    title: "🇬🇧 English — ئینگلیزی",
-    text: `
-      <h2>English — ئینگلیزی</h2>
-
-      <div class="term">
-        <b>Vocabulary — وشەسازی</b><br>
-        Improve your vocabulary by learning words with their Kurdish meanings.<br>
-        وشەکان لەگەڵ واتای کوردییان فێربە.
-      </div>
-
-      <div class="term">
-        <b>Important — گرنگ</b><br>
-        Meaning: گرنگ<br>
-        Example: This is an important lesson.<br>
-        ئەمە وانەیەکی گرنگە.
-      </div>
-
-      <div class="term">
-        <b>Achievement — دەستکەوت</b><br>
-        Meaning: دەستکەوت / سەرکەوتن
-      </div>
-      `
-  },
-
-  kurdish: {
-    title: "📖 Kurdish — کوردی",
-    text: `
-      <h2>کوردی</h2>
-      <p>بەشی کوردی بۆ خوێندنەوە، تێگەیشتن، ڕێزمان و پرسیارەکانی تاقیکردنەوە.</p>
-
-      <div class="term">
-        <b>تێگەیشتن لە دەق</b><br>
-        سەرەتا دەقەکە بە وردی بخوێنەوە، پاشان بیرۆکە سەرەکییەکان دیاری بکە.
-      </div>
-      `
-  }
-};
-
-function openLesson(id) {
-  const lesson = lessons[id];
-
-  if (!lesson) {
-    alert("❌ ئەم وانەیە نەدۆزرایەوە.");
-    return;
-  }
-
-  document.getElementById("modalContent").innerHTML = 
-    <h1>${lesson.title}</h1>
-    ${lesson.text}
-    <br>
-    <button class="btn" onclick="markComplete('${id}')">
-      ✅ وانەکە تەواو کردم
-    </button>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function closeModal() {
-  document.getElementById("modal").classList.remove("show");
-}
-
-function showSection(id) {
-  const section = document.getElementById(id);
-  if (section) {
-    section.scrollIntoView({ behavior: "smooth" });
-  }
-}
-
-function home() {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-
-function toggleDark() {
-  document.body.classList.toggle("dark");
-
-  localStorage.setItem(
-    "dark",
-    document.body.classList.contains("dark")
-  );
-}
- if (localStorage.getItem("dark") === "true") {
-  document.body.classList.add("dark");
-}
-
-function searchSite() {
-  const q = document
-    .getElementById("searchInput")
-    .value
-    .trim()
-    .toLowerCase();
-
-  if (!q) {
-    alert("تکایە وشەیەک بنووسە بۆ گەڕان.");
-    return;
-  }
-
-  const found = [];
-
-  Object.keys(lessons).forEach(id => {
-    const lesson = lessons[id];
-
-    if (
-      lesson.title.toLowerCase().includes(q) ||
-      lesson.text.toLowerCase().includes(q)
-    ) {
-      found.push(lesson.title);
-    }
-  });
-
-  document.getElementById("modalContent").innerHTML = 
-    <h2>🔎 ئەنجامی گەڕان</h2>
-    <br>
-    ${
-      found.length
-        ? found.map(x => <p>📚 ${x}</p>).join("")
-        : "<p>هیچ ئەنجامێک نەدۆزرایەوە.</p>"
-    }
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function startQuiz() {
-  document.getElementById("modalContent").innerHTML = 
-    <h2>📝 Quick Exam</h2>
-
-    <p>پرسیار 1: What is the basic unit of life?</p>
-
-    <button class="option" onclick="answer(true)">
-      A) Cell — خانە
-    </button>
-
-    <button class="option" onclick="answer(false)">
-      B) Atom — ئەتم
-    </button>
-
-    <button class="option" onclick="answer(false)">
-      C) Tissue — جۆرە بافت
-    </button>
-
-    <hr>
-
-    <p>پرسیار 2: What is Energy?</p>
-
-    <button class="option" onclick="answer(true)">
-      A) Ability to do work
-    </button>
-
-    <button class="option" onclick="answer(false)">
-      B) A type of cell
-    </button>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function answer(correct) {
-  if (correct) {
-    alert("🎉 ڕاستە! زۆر باش.");
-  } else {
-    alert("❌ هەڵەیە. دووبارە هەوڵ بدە.");
-  }
-}
-
-function flashcards() {
-  document.getElementById("modalContent").innerHTML = 
-    <h2>🃏 Flashcards</h2>
-
-    <div class="term">
-      <h2>Cell</h2>
-      <p>خانە</p>
-    </div>
-
-    <div class="term">
-      <h2>Force</h2>
-      <p>هێز</p>
-    </div>
-
-    <div class="term">
-      <h2>Energy</h2>
-      <p>وزە</p>
-    </div>
-
-    <div class="term">
-      <h2>Equation</h2>
-      <p>هاوکێشە</p>
-    </div>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function progress() {
-  const completed = JSON.parse(
-    localStorage.getItem("completed") || "[]"
-  );
-
-  document.getElementById("modalContent").innerHTML = 
-    <h2>📊 Progress</h2>
-
-    <p>
-      وانە تەواوکراوەکان:
-      <b>${completed.length}</b> / 6
-    </p>
-
-    <div class="term">
-      پێشکەوتن:
-      <strong>${Math.round(completed.length / 6 * 100)}%</strong>
-    </div>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function markComplete(id) {
-  const completed = JSON.parse(
-    localStorage.getItem("completed") || "[]"
-  );
-
-  if (!completed.includes(id)) {
-    completed.push(id);
-
-    localStorage.setItem(
-      "completed",
-      JSON.stringify(completed)
-    );
-  }
-
-  alert("✅ وانەکە وەک تەواوکراو تۆمارکرا.");
-}
-
-function aiTutor() {
-  document.getElementById("modalContent").innerHTML = 
-    <h2>🤖 AI Tutor</h2>
-
-    <p>
-      لە وەشانی داهاتوودا AI Tutor ـەکە بە سیستەمی AI ـی ڕاستەقینە
-      دەبەسترێتەوە بۆ ئەوەی قوتابی پرسیاری وانەکانی بکات.
-    </p>
-
-    <div class="term">
-      <b>نموونە:</b><br>
-      "Explain photosynthesis in Kurdish."<br><br>
-      "پرۆسەی photosynthesis بە کوردی ڕوون بکەوە."
-    </div>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function pdfLibrary() {
-  document.getElementById("modalContent").innerHTML = 
-    <h2>📄 PDF Library</h2>
-
-    <p>
-      لێرەدا دەتوانین PDF ـەکانی هەر وانەیەک زیاد بکەین.
-    </p>
-
-    <div class="term">
-      🧪 Chemistry PDF<br>
-      ⚛️ Physics PDF<br>
-      📐 Mathematics PDF<br>
-      🧬 Biology PDF<br>
-      🇬🇧 English PDF
-    </div>
-
-    <p>
-      PDF ـەکان دەتوانرێن دواتر بە لینک یان فایل لە GitHub زیاد بکرێن.
-    </p>
-  ;
-
-  document.getElementById("modal").classList.add("show");
-}
-
-function showOwner() {
-  const owner = document.getElementById("ownerPanel");
-
-  if (owner) {
-    owner.classList.add("show");
-    owner.scrollIntoView({ behavior: "smooth" });
-  }
-}
- document.getElementById("modal").addEventListener("click", function(e) {
-  if (e.target === this) {
-    closeModal();
-  }
-});
+<header><div class="container nav"><a class="brand" href="#home"><span class="brand-badge">📚</span><span>KurdStudy</span></a><div class="nav-actions"><button class="nav-btn" onclick="scrollToId('subjects')">وانەکان</button><button class="nav-btn" onclick="scrollToId('tools')">ئامرازەکان</button><button class="nav-btn" onclick="openProgress()">پێشکەوتن</button><button class="icon-btn" onclick="toggleDark()">🌙</button></div></div></header>
+<main id="home">
+<section class="hero"><div class="container hero-grid"><div><span class="kicker">🎓 Grade 12 • Scientific</span><h1><span>KurdStudy</span><br>خوێندنەوەی زیرەک، نەک تەنها خوێندن.</h1><p>پلاتفۆرمێکی پاک و خێرا بۆ ڕێکخستنی وانەکان، گەڕان، تاقیکردنەوە، پێشکەوتن و بەڕێوەبردنی سەرچاوەکانی پۆلی ١٢.</p><div class="searchbox"><input id="searchInput" placeholder="گەڕان بۆ وانە، بابەت، وشە یان تاقیکردنەوە..." oninput="searchSite()"><button class="primary" onclick="searchSite()">🔎 گەڕان</button></div></div><div class="hero-card"><h3>📊 پێشکەوتنی خوێندن</h3><div class="stat-row"><div class="stat"><strong id="doneCount">0</strong><span>تەواوکراو</span></div><div class="stat"><strong id="totalCount">8</strong><span>وانە</span></div><div class="stat"><strong id="percent">0%</strong><span>پێشکەوتن</span></div></div><div style="margin-top:18px" class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div><p style="color:var(--muted);font-size:14px;margin-bottom:0">هەموو پێشکەوتنەکان لەسەر هەمان براوزەر هەڵدەگیرێن.</p></div></div></section>
+<section id="subjects"><div class="container"><div class="section-head"><div><h2>📚 وانەکان</h2><p>وانە و سەرچاوەکانی پۆلی ١٢ ـی زانستی.</p></div></div><div class="filters"><button class="filter active" onclick="filterSubjects('all',this)">هەموو</button><button class="filter" onclick="filterSubjects('science',this)">زانستی</button><button class="filter" onclick="filterSubjects('language',this)">زمان</button><button class="filter" onclick="filterSubjects('other',this)">ئاین/عەرەبی</button></div><div class="grid" id="subjectGrid"></div></div></section>
+<section id="details"><div class="container"><div class="panel"><div id="detailEmpty" class="empty">لە سەرەوە یەکێک لە وانەکان هەڵبژێرە بۆ بینینی ناوەڕۆک.</div><div id="detailArea"></div></div></div></section>
+<section id="tools"><div class="container"><div class="section-head"><div><h2>🧰 ئامرازەکانی خوێندن</h2><p>ئامرازە سادەکان بۆ خوێندن و پێداچوونەوە.</p></div></div><div class="tools"><div class="tool"><strong>📝 تاقیکردنەوە</strong><p>پرسیارەکان بە شێوەی خۆکار بگۆڕە.</p><button class="secondary" onclick="startQuiz()">دەستپێکردن</button></div><div class="tool"><strong>📈 پێشکەوتن</strong><p>وانە تەواوکراوەکان و ڕێژەکە ببینە.</p><button class="secondary" onclick="openProgress()">بینین</button></div><div class="tool"><strong>🔎 گەڕانی خێرا</strong><p>لە هەموو کارت و بابەتەکانی سایت بگەڕێ.</p><button class="secondary" onclick="document.getElementById('searchInput').focus()">گەڕان</button></div><div class="tool"><strong>📄 PDF Library</strong><p>سەرچاوەکانی PDF بۆ پاشکەوتکردن و خوێندن.</p><button class="secondary" onclick="openPDFs()">کردنەوە</button></div></div></div></section>
+<section id="results" style="display:none"><div class="container"><div class="section-head"><div><h2>🔎 ئەنجامی گەڕان</h2><p id="resultLabel"></p></div></div><div id="resultGrid" class="grid"></div></div></section>
+</main>
+<footer><div class="container footer-grid"><div><div class="brand"><span class="brand-badge">📚</span>KurdStudy</div><p>Grade 12 Scientific — Kurdistan. پلاتفۆرمێکی خوێندنی static، بێ backend و بێ پێویستی بە library.</p></div><div><h3>خێرا</h3><p><a href="#subjects">وانەکان</a></p><p><a href="#tools">ئامرازەکان</a></p></div><div><h3>تێبینی</h3><p>ئەم سایتە لەسەر GitHub Pages کار دەکات و دەتوانرێت بە تەنها index.html بڵاو بکرێتەوە.</p></div></div></footer>
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div><div id="toast" class="toast"></div>
+<script>
+const SUBJECTS=[
+{id:"chemistry",cat:"science",icon:"🧪",name:"Chemistry",ku:"کیمیا",desc:"وانەی کیمیا و بنەماکانی مادە، توخم و گۆڕانکارییە کیمیاییەکان.",topics:[["بنەماکانی کیمیا","Matter, atom, element و پەیوەندییە سەرەتاییەکان.","Matter • Atom • Element"],["توخم و پێکهاتە","تێگەیشتن لە پێکهاتە و تایبەتمەندییەکانی مادە.","خشتەی توخمەکان بە شێوەی پێداچوونەوە بخوێنەوە."],["هاوکێشە و گۆڕانکاری","خوێندنەوەی هاوکێشە کیمیاییەکان و گۆڕانکارییەکان.","هاوسەنگکردنی هاوکێشەکان بە ڕاهێنان باشتر دەبێت."],["پێداچوونەوە","کورتەکردنەوەی یاسا، پێناسە و نموونەکان.","پێش تاقیکردنەوە خشتەی وشە سەرەکی دروست بکە."]]},
+{id:"physics",cat:"science",icon:"⚛️",name:"Physics",ku:"فیزیا",desc:"تێگەیشتن لە هێز، جوڵە، وزە و یاساکانی سروشت.",topics:[["جوڵە و هێز","پەیوەندی نێوان جوڵە، هێز و گۆڕانی دۆخی شت.","Force • Motion • Acceleration"],["وزە و کار","پێناسەی کار و وزە و بەکارهێنانی یاساکان لە پرسیار.","Work • Energy"],["کارەبا و مەغناطیس","پێداچوونەوەی چەمکە کارەبایی و مەغناتیسییەکان.","پێش چارەسەرکردن یەکەکان دیاری بکە."],["ڕاهێنان","پرسیارە ژمارەییەکان بە هەنگاو هەنگاو چارەسەر بکە.","یاسا → دانانی ژمارە → یەکە → وەڵام."]]},
+{id:"math",cat:"science",icon:"📐",name:"Mathematics",ku:"بیرکاری",desc:"یاسا، هاوکێشە، هێڵکاری و چارەسەرکردنی کێشە بیرکارییەکان.",topics:[["هاوکێشە و دەربڕین","خوێندنەوە و چارەسەرکردنی هاوکێشە و دەربڕینەکان.","Equation • Expression"],["تابع و هێڵکاری","تێگەیشتن لە تابع، خاڵ و شێوەی هێڵکاری.","پەیوەندی نێوان formula و graph ببینە."],["حسابان","بیرکردنەوەی derivative و integral بە شێوەی ڕێکخراو.","Derivative • Integral"],["ڕاهێنانی تاقیکردنەوە","کێشەکان بە کەمترین هەنگاو و ڕوونترین شێوە چارەسەر بکە.","هەموو هەنگاوەکان بنووسە."]]},
+{id:"biology",cat:"science",icon:"🧬",name:"Biology",ku:"زیندەزانی",desc:"زانستی ژیان، پێکهاتەی خانە و پرۆسەکانی ژیان.",topics:[["خانە","خانە وەک بنەمای پێکهاتەیی و کارکردنی ژیان.","Cell • Structure • Function"],["DNA و زانیارییە وەراثییەکان","پەیوەندی DNA و زانیارییە ژینەتییەکان.","DNA • Gene • Genetic information"],["پرۆسەکانی ژیان","پێداچوونەوەی پرۆسە و کارکردنی سیستەمە زیندووەکان.","پەیوەندی پێناسە بە نموونەوە بکە."],["پێداچوونەوە","وشە سەرەکییەکان و وەڵامی پرسیارەکان کۆبکەرەوە.","پێش تاقیکردنەوە فلەش‌کارد دروست بکە."]]},
+{id:"english",cat:"language",icon:"🇬🇧",name:"English",ku:"ئینگلیزی",desc:"English + Kurdish explanation: grammar, skills, vocabulary and writing.",topics:[["Unit 1 — To New York","Giving instructions, suggestions, comparison and past/perfect tenses.","Airport, travel, hotel/hostel and personal details."],["Unit 2 — Getting Organized","Prepositions of time, contrasts, negative questions, future continuous and too/enough.","Schedules, dates, conference and telephone language."],["Unit 3 — Saving the Past for the Future","Active/passive, certainty and possibility, passive forms and cause/effect.","Archaeology, ancient sites, inventions and crafts."],["Unit 4 — Revision","Review of Units 1–3 language.","پێداچوونەوەی گشتی."],["Unit 5 — Feeding Nine Billion","Comparing quantities, conjunction + present/future, first/second/third conditionals, giving examples.","Environment, recycling, geography, percentages and fractions."],["Unit 6 — Into the Information Age","Relative clauses, clauses with when/where/why, extra information and expressing purpose.","Office equipment, IT jobs, inventions and uses of the internet."],["Unit 7 — Working Together for a Better World","Participle clauses,
+[8/26/2026 5:37 PM] Blnd ": verb + infinitive/ing, used to and reported speech.","Discussion, research station and international cooperation."],["Unit 8 — Revision","Review of Units 5–7.","پێداچوونەوەی گشتی."]]},
+{id:"kurdish",cat:"language",icon:"📖",name:"Kurdish",ku:"کوردی",desc:"زمان و ئەدەبی کوردی: ڕێزمان، وشەسازی، ئەدەب و شیکردنەوە.",topics:[["ڕێزمان و ڕێژەی کار","ڕێژەی ڕانەبردوو، ڕابردوو و شێوازی مەرج.","نمونەکان لە کتێبی کوردی و ڕاهێنانەکانی پۆلەکەوە."],["دیارخەرەکانی ناو","هاوەڵناو، جێناو و جۆرەکانی دیارخەر.","لە ڕستەدا دیارخراو و دیارخەر جیا بکەرەوە."],["وشەسازی و هاوەڵناو","هاوەڵناوی سادە و دروستکراو و شێوازەکانی پێکهاتن.","ناو + ڕەگی کار، هاوەڵناو + ئامراز + ناو."],["ئەدەب و شیکردنەوە","خوێندنەوەی دەق و هۆنراوە و ناسینەوەی تایبەتمەندییەکان.","واتا، زمان، ڕەگەزدۆزی و شێوازی دەربڕین."]]},
+{id:"islamic",cat:"other",icon:"☪️",name:"Islamic & Religions",ku:"پەروەردەی ئیسلامی و ئاینناسی",desc:"پەروەردەی ئیسلامی و ئاینناسی لە پۆلی ١٢.",topics:[["باوەڕناسی","بەشی یەکەم: باوەڕ و چەمکە سەرەتاییەکان.","لە PDF ـە سەرچاوەکەدا پێداچوونەوە بکە."],["ئیسـلام و بەڕێوەبردنی ژیان","بەشی دووەم: ئیسلام و بەڕێوەبردنی ژیان.","بابەتەکان بە پێی پەڕەکانی کتێب بخوێنەوە."],["گشتییەکانی ڕوانینی ئیسلام بۆ سیستمی ئابوری","بەشی سێیەم.","کورتەی بیرۆکەکان بنووسە."],["ئاینناسی","بەشی چوارەم: ئاینی ئێزیدی.","پێداچوونەوەی پێناسە و چەمکەکان."]]},
+{id:"arabic1",cat:"other",icon:"🕌",name:"Arabic 1",ku:"عەرەبی — بەشی یەکەم",desc:"کتێبی عەرەبی بەشی یەکەم بۆ خوێندن و ڕاهێنان.",topics:[["خوێندنەوە و تێگەیشتن","دەقەکان بخوێنەوە و وەڵامی پرسیارەکان بە پێی دەق بدەرەوە.","پێش وەڵامدانەوە وشە سەرەکییەکان دیاری بکە."],["ڕێزمان","پێداچوونەوەی بنەماکانی ڕێزمانی عەرەبی.","نمونە لە دەقەکەوە هەڵبگرە."],["ئەدەب و دەق","ناسینەوەی بابەت، مەبەست و شێوازی دەق.","خلاصەی هەر دەقێک بنووسە."]]},
+{id:"arabic2",cat:"other",icon:"📜",name:"Arabic 2",ku:"عەرەبی — بەشی دووەم",desc:"کتێبی عەرەبی بەشی دووەم بۆ خوێندن و ڕاهێنان.",topics:[["دەق و تێگەیشتن","خوێندنەوەی دەق و دیاریکردنی بیرۆکەی سەرەکی.","وەڵام لە خودی دەقەکە بدۆزەوە."],["ڕێزمان و زمان","پێداچوونەوەی یاساکانی زمان.","هەر یاسایەک بە نموونە فێربە."],["نووسین","ڕاهێنان لە نووسینی دەق و وەڵامدانی پرسیارەکان.","سەرەتا پلان، پاشان دەق."]]}
+];
+const QUIZ=[
+{q:"لە English Unit 6، کامەیان بۆ express purpose بەکاردێت؟",o:["to + infinitive","only past perfect","comparative only","passive only"],a:0},
+{q:"لە English، relative clause ـی extra information بە چی جیا دەکرێتەوە؟",o:["کۆما","دوو خاڵ","هێڵ","هیچ شتێک"],a:0},
+{q:"بەپێی ناوەڕۆکی کوردی، شێوازی مەرج چی دەخاتە پەیوەندی؟",o:["ڕوودانی کاری مەرج و وەڵامی مەرج","تەنها ناو و هاوەڵناو","تەنها وشەسازی","تەنها هۆنراوە"],a:0},
+{q:"بۆ Physics کاتێک پرسیارێکی ژمارەیی چارەسەر دەکەیت، یەکێک لە هەنگاوە سەرەکییەکان چییە؟",o:["دیاریکردنی یەکەکان","لابردنی یەکەکان","نەنووسینی یاسا","وەڵامی خۆڕایی"],a:0},
+{q:"لە Chemistry، Atom چییە؟",o:["یەکەی بنەڕەتیی توخم","تەنها شێوەیەکی وزە","جۆرێک لە graph","ناوی تاقیکردنەوە"],a:0},
+{q:"لە Biology، DNA پەیوەندی بە چییە؟",o:["زانیارییە وەراثییەکان","تەنها کارەبا","تەنها ڕووناکی","تەنها جوڵە"],a:0},
+{q:"لە Mathematics، Equation چی پیشان دەدات؟",o:["یەکسانی دوو دەربڕین","تەنها ژمارەی تاک","تەنها graph","تەنها probability"],a:0}
+];
+const PDFS=[
+["🧪","کیمیا","کیمیا_c7HshpVg (1).pdf"],["⚛️","فیزیا","فیزیا_2_rONyMBEh (1).pdf"],["📐","بیرکاری","بیرکارى_-_زانستى_Z7rGRafC (1).pdf"],["🧬","زیندەزانی","کتێبی_زیندەزانی_پۆلی_١٢_چاپی_٢٠٢٢_يامادەکردنی_مامۆستاهەرێم_اسماعیلtcVo3N6O (1).pdf"],["🇬🇧","English","English_0d5BpXNj (1).pdf"],["📖","کوردی","زمان_و_ئەدەبی_کوردی_2022_1_BnNN56SF (1).pdf"],["☪️","ئیسلامی و ئاینناسی","پەروەردەی_ئیسلامی_و_ئاینناسی_2022_wFwNPnBy (1).pdf"],["🕌","عەرەبی ١","عەرەبی_١_UOJbqp0X (1).pdf"],["📜","عەرەبی ٢","عەرەبی_-_بەشی_دووەم_iVZdTK63 (1).pdf"]
+];
+const $=id=>document.getElementById(id);
+function scrollToId(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
+function getDone(){return JSON.parse(localStorage.getItem("kurdstudy_done")||"[]")}
+function updateProgress(){const d=getDone(),p=Math.round(d.length/SUBJECTS.length*100);$("doneCount").textContent=d.length;$("totalCount").textContent=SUBJECTS.length;$("percent").textContent=p+"%";$("progressBar").style.width=p+"%"}
+function renderSubjects(list=SUBJECTS){$("subjectGrid").innerHTML=list.map(s=><article class="card subject-card"><div class="subject-top"><div class="subject-icon">${s.icon}</div><span style="color:var(--muted);font-size:13px">${getDone().includes(s.id)?"✓ تەواو":"پێشکەوتن"}</span></div><h3>${s.name} — ${s.ku}</h3><p>${s.desc}</p><div class="card-actions"><button class="primary" onclick="openSubject('${s.id}')">کردنەوە</button><button class="secondary" onclick="markDone('${s.id}')">${getDone().includes(s.id)?"✓ تەواو":"تەواوکردن"}</button></div></article>).join("");updateProgress()}
+function filterSubjects(cat,btn){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");renderSubjects(cat==="all"?SUBJECTS:SUBJECTS.filter(s=>s.cat===cat))}
+function openSubject(id){const s=SUBJECTS.find(x=>x.id===id);if(!s)return;$("detailEmpty").style.display="none";$("detailArea").innerHTML=<div class="detail-head"><div class="detail-title"><div class="subject-icon">${s.icon}</div><div><h2 style="margin:0">${s.name} — ${s.ku}</h2><p style="margin:4px 0;color:var(--muted)">${s.desc}</p></div></div><div style="display:flex;gap:8px"><button class="secondary" onclick="markDone('${s.id}')">${getDone().includes(s.id)?"✓ تەواو":"✓ تەواوکردن"}</button><button class="secondary" onclick="closeDetail()">داخستن</button></div></div><div class="notice">📌 ئەم کورتە ناوەڕۆکە بۆ ڕێکخستنی خوێندنە. بۆ وردەکاریی تەواوی کتێبەکە، PDF ـی سەرچاوەکە لە PDF Library بکەرەوە.</div><div class="topic-grid">${s.topics.map((t,i)=><article class="topic"><h4>${i+1}. ${t[0]}</h4><p>${t[1]}</p><div class="mini"><b>تێبینی:</b> ${t[2]}</div></article>).join("")}</div>;scrollToId("details")}
+function closeDetail(){$("detailEmpty").style.display="block";$("detailArea").innerHTML=""}
+function markDone(id){let d=getDone();if(d.includes(id)){d=d.filter(x=>x!==id);toast("وانەکە لە لیستی تەواوکراو لابرا.")}else{d.push(id);toast("✅ وانەکە بە تەواوی تۆمارکرا.")}localStorage.setItem("kurdstudy_done",JSON.stringify(d));renderSubjects()}
+function searchSite(){const q=$("searchInput").value.trim().toLowerCase();if(!q){$("results").style.display="none";return}const found=SUBJECTS.filter(s=>(s.name+" "+s.ku+" "+s.desc+" "+s.topics.map(x=>x.join(" ")).join(" ")).toLowerCase().includes(q));$("results").style.display="block";$("resultLabel").textContent=${found.length} ئەنجام بۆ «${$("searchInput").value}»;$("resultGrid").innerHTML=found.length?found.map(s=><article class="card"><div class="subject-icon">${s.icon}</div><h3>${s.name} — ${s.ku}</h3><p>${s.desc}</p><button class="primary" onclick="openSubject('${s.id}')">کردنەوە</button></article>).join(""):<div class="empty" style="grid-column:1/-1">هیچ ئەنجامێک نەدۆزرایەوە.</div>;scrollToId("results")}
+function startQuiz(){let i=0,score=0,locked=false;function render(){const q=QUIZ[i];$("modalContent").innerHTML=<h2>📝 تاقیکردنەوە</h2><p style="color:var(--muted)">پرسیاری ${i+1} لە ${QUIZ.length} • نمرە: ${score}</p><div class="quiz-card"><div class="question">${q.q}</div><div class="options">${q.o.map((o,j)=><button class="option" onclick="answerQuiz(${j})">${String.fromCharCode(65+j)}. ${o}</button>).join("")}</div><div id="quizResult"></div></div>;window.answerQuiz=j=>{if(locked)return;locked=true;document.querySelectorAll(".option").forEach((b,k)=>{if(k===q.a)b.classList.add("correct");if(k===j&&j!==q.a)b.classList.add("wrong")});if(j===q.a){score++;$("quizResult").innerHTML='<div class="result">✅ وەڵامی ڕاستە.</div>'}else{$("quizResult").innerHTML='<div class="result">❌ وەڵامەکە ڕاست نییە.</div>'}setTimeout(()=>{i++;locked=false;if(i<QUIZ.length)render();else{$("modalContent").innerHTML=<h2>🏁 تەواو بوو</h2><div class="result"><b>نمرەکەت: ${score} / ${QUIZ.length}</b><br>ڕێژە: ${Math.round(score/QUIZ.length*100)}%</div><br><button class="primary"
+onclick="closeModal()">باشە</button>}},900)}}$("modal").classList.add("show");render()}
+function openProgress(){const d=getDone(),p=Math.round(d.length/SUBJECTS.length*100);$("modalContent").innerHTML=<h2>📈 پێشکەوتنی خوێندن</h2><p>تەواوکراوەکان: <b>${d.length}</b> / ${SUBJECTS.length}</p><div class="progress-wrap"><div class="progress-bar" style="width:${p}%"></div></div><p style="color:var(--muted)">ڕێژە: ${p}%</p><div style="display:grid;gap:8px">${SUBJECTS.map(s=><div class="topic"><b>${s.icon} ${s.name}</b><br><span style="color:var(--muted)">${d.includes(s.id)?"✓ تەواو کراوە":"○ هێشتا تەواو نەکراوە"}</span></div>).join("")}</div>;$("modal").classList.add("show")}
+function openPDFs(){$("modalContent").innerHTML=<h2>📄 PDF Library</h2><p style="color:var(--muted)">PDF ـەکان لە فولدەری <kbd>pdf</kbd> لە repository ـەکەت دابنێ؛ پاشان دوگمەی کردنەوە کار دەکات.</p><div class="pdf-grid">${PDFS.map(p=><div class="pdf-card"><div style="font-size:28px">${p[0]}</div><h3>${p[1]}</h3><small>${p[2]}</small><div style="margin-top:12px"><a class="primary" style="display:inline-block" href="pdf/${encodeURIComponent(p[2])}" target="_blank">کردنەوە</a></div></div>).join("")}</div>;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("kurdstudy_dark",document.body.classList.contains("dark"))}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");clearTimeout(window.toast);window.toast=setTimeout(()=>$("toast").classList.remove("show"),2300)}
+if(localStorage.getItem("kurdstudy_dark")==="true")document.body.classList.add("dark");renderSubjects();updateProgress();
 </script>
 </body>
 </html>
