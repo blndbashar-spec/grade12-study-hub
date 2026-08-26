@@ -4,282 +4,335 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Grade 12 — Scientific Study Hub</title>
+<title>KurdStudy | Grade 12 Scientific</title>
+
+<meta name="description" content="KurdStudy - پلاتفۆرمی خوێندنی پۆلی 12 زانستی لە کوردستان. مەلزەمە، وانە، تاقیکردنەوە، Flashcards و زانیاری فێرکاری.">
+<meta name="keywords" content="Grade 12, Kurdistan, Scientific, Kurdish, Biology, Chemistry, Physics, Mathematics, English, KurdStudy">
+<meta name="author" content="Blnd Bashar">
 
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  font-family:Arial,Tahoma,sans-serif;
-  background:#f4f7fb;
-  color:#172033;
-  line-height:1.8;
+font-family:Arial,"Noto Sans Arabic",sans-serif;
+background:#f5f7fb;
+color:#172033;
+line-height:1.8;
+transition:.3s
 }
+body.dark{background:#101522;color:#eef3ff}
+button,input{font-family:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
 
 header{
-  background:linear-gradient(135deg,#0756d9,#173a9e);
-  color:white;
-  padding:55px 20px;
-  text-align:center;
+background:linear-gradient(135deg,#0759d9,#143b91);
+color:white;
+padding:20px 6%;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 5px 25px #0002
 }
 
-header h1{
-  font-size:42px;
-  margin-bottom:8px;
+.nav{
+max-width:1250px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px
 }
 
-header p{
-  font-size:18px;
-  opacity:.9;
+.logo{
+font-size:25px;
+font-weight:900;
+display:flex;
+align-items:center;
+gap:10px
 }
 
-nav{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:#fff;
-  box-shadow:0 3px 15px #0001;
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  padding:12px;
-  flex-wrap:wrap;
+.logo span{color:#8bd3ff}
+
+.navlinks{
+display:flex;
+gap:10px;
+flex-wrap:wrap
 }
 
-nav button{
-  border:0;
-  background:#eef4ff;
-  color:#1451b8;
-  padding:10px 18px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:bold;
+.navlinks button{
+background:#ffffff18;
+color:white;
+padding:8px 13px;
+border-radius:10px
 }
 
-nav button:hover{
-  background:#145bd8;
-  color:white;
-}
-
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:35px 18px;
-}
+.navlinks button:hover{background:#ffffff30}
 
 .hero{
-  background:white;
-  padding:30px;
-  border-radius:20px;
-  box-shadow:0 8px 30px #0000000d;
-  margin-bottom:30px;
-  text-align:center;
+background:linear-gradient(135deg,#0759d9,#173579);
+color:white;
+padding:80px 6% 100px;
+text-align:center
+}
+
+.hero h1{
+font-size:clamp(35px,6vw,65px);
+margin-bottom:10px
 }
 
 .hero h2{
-  color:#145bd8;
-  margin-bottom:10px;
+font-size:20px;
+font-weight:400;
+opacity:.9
+}
+
+.hero p{
+max-width:800px;
+margin:20px auto;
+opacity:.9
 }
 
 .search{
-  width:100%;
-  padding:15px;
-  border:1px solid #d8e0ed;
-  border-radius:12px;
-  margin-top:20px;
-  font-size:16px;
+max-width:750px;
+margin:30px auto 0;
+display:flex;
+background:white;
+padding:7px;
+border-radius:18px;
+box-shadow:0 15px 40px #0003
 }
 
+.search input{
+flex:1;
+border:0;
+outline:0;
+padding:15px;
+font-size:17px;
+color:#111
+}
+
+.search button{
+background:#0866df;
+color:white;
+padding:0 25px;
+border-radius:13px
+}
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:55px 20px
+}
+
+.section-title{
+text-align:center;
+margin-bottom:35px
+}
+
+.section-title h2{
+font-size:34px
+}
+
+.section-title p{opacity:.7}
+
 .subjects{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px
 }
 
 .card{
-  background:white;
-  padding:25px;
-  border-radius:18px;
-  box-shadow:0 6px 25px #0000000c;
-  border:1px solid #e7edf6;
-  transition:.2s;
+background:white;
+border-radius:22px;
+padding:25px;
+box-shadow:0 8px 30px #1c315c12;
+transition:.25s;
+border:1px solid #e9edf5
+}
+
+.dark .card{
+background:#182033;
+border-color:#27344e
 }
 
 .card:hover{
-  transform:translateY(-4px);
-  box-shadow:0 12px 35px #00000015;
+transform:translateY(-6px);
+box-shadow:0 15px 35px #1c315c20
 }
 
 .icon{
-  font-size:42px;
-  margin-bottom:8px;
+font-size:45px;
+margin-bottom:10px
 }
 
-.card h3{
-  font-size:22px;
-  margin-bottom:5px;
-}
+.card h3{font-size:23px}
 
-.card p{
-  color:#667085;
-  margin-bottom:15px;
-}
+.card p{opacity:.7;margin:8px 0 15px}
 
 .btn{
-  border:0;
-  background:#1461dc;
-  color:white;
-  padding:10px 18px;
-  border-radius:10px;
-  cursor:pointer;
-  font-weight:bold;
+background:#0866df;
+color:white;
+padding:10px 18px;
+border-radius:11px;
+font-weight:bold
 }
 
-.btn:hover{
-  background:#0d45a7;
+.btn.secondary{
+background:#edf4ff;
+color:#0759d9
 }
 
-.tools{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-  margin-top:35px;
+.dark .btn.secondary{
+background:#263b61;
+color:#8bc1ff
 }
 
-.tool{
-  background:#172033;
-  color:white;
-  padding:25px;
-  border-radius:18px;
-  cursor:pointer;
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px
 }
 
-.tool h3{
-  margin-bottom:5px;
+.feature{
+background:white;
+border-radius:18px;
+padding:25px;
+text-align:center;
+box-shadow:0 7px 25px #0000000b
 }
 
-.tool p{
-  color:#cbd5e1;
+.dark .feature{background:#182033}
+
+.feature .big{font-size:35px}
+
+.lesson{
+margin-top:30px;
+background:white;
+border-radius:25px;
+padding:30px;
+box-shadow:0 8px 30px #0001
 }
 
-.section{
-  display:none;
+.dark .lesson{background:#182033}
+
+.lesson h2{color:#0759d9}
+
+.term{
+background:#eef6ff;
+border-right:5px solid #0866df;
+padding:15px;
+margin:15px 0;
+border-radius:10px
 }
 
-.section.active{
-  display:block;
+.dark .term{
+background:#202d46
 }
 
-.back{
-  margin-bottom:20px;
-  background:#e9eff9;
-  color:#173f87;
+.quiz{
+margin-top:20px;
+background:#f8fafc;
+padding:20px;
+border-radius:15px
 }
 
-.topic{
-  background:white;
-  border-radius:16px;
-  margin:15px 0;
-  overflow:hidden;
-  border:1px solid #e2e8f0;
-}
-
-.topic button{
-  width:100%;
-  text-align:right;
-  border:0;
-  background:white;
-  padding:18px;
-  font-size:18px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.topic-content{
-  display:none;
-  padding:20px;
-  background:#f8fafc;
-}
-
-.topic.open .topic-content{
-  display:block;
-}
-
-.definition{
-  background:#eaf3ff;
-  border-right:5px solid #1765dc;
-  padding:15px;
-  margin:12px 0;
-  border-radius:8px;
-}
-
-.formula{
-  background:#fff6db;
-  border-right:5px solid #e9a400;
-  padding:15px;
-  margin:12px 0;
-  border-radius:8px;
-  font-size:18px;
-  direction:ltr;
-  text-align:center;
-}
-
-.example{
-  background:#ecfdf3;
-  border-right:5px solid #16a05d;
-  padding:15px;
-  margin:12px 0;
-  border-radius:8px;
-}
-
-.quiz-box{
-  background:white;
-  padding:25px;
-  border-radius:18px;
-  box-shadow:0 5px 25px #0001;
-}
+.dark .quiz{background:#111a2b}
 
 .option{
-  display:block;
-  width:100%;
-  margin:10px 0;
-  padding:12px;
-  border:1px solid #dbe3ef;
-  background:white;
-  border-radius:10px;
-  cursor:pointer;
-  text-align:right;
+display:block;
+width:100%;
+text-align:right;
+padding:12px;
+margin:8px 0;
+background:#fff;
+border:1px solid #dbe2ef;
+border-radius:10px
 }
 
-.option:hover{
-  background:#eef5ff;
+.dark .option{
+background:#1c2639;
+color:white;
+border-color:#34425c
 }
 
-#result{
-  margin-top:20px;
-  font-weight:bold;
-}
+.option:hover{border-color:#0866df}
 
 footer{
-  margin-top:50px;
-  background:#111827;
-  color:white;
-  text-align:center;
-  padding:25px;
+background:#0d1424;
+color:white;
+padding:40px 20px;
+text-align:center
+}
+ .owner{
+display:none;
+background:linear-gradient(135deg,#111827,#243b67);
+color:white;
+padding:30px;
+border-radius:25px;
+margin-top:30px
 }
 
-@media(max-width:600px){
-  header h1{
-    font-size:30px;
-  }
+.owner.show{display:block}
 
-  .container{
-    padding:20px 12px;
-  }
+.owner-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:15px;
+margin-top:20px
+}
+
+.owner-box{
+background:#ffffff12;
+padding:20px;
+border-radius:15px
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:#0008;
+display:none;
+align-items:center;
+justify-content:center;
+z-index:3000;
+padding:20px
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+background:white;
+color:#172033;
+max-width:800px;
+width:100%;
+max-height:90vh;
+overflow:auto;
+border-radius:25px;
+padding:30px
+}
+
+.dark .modal-box{
+background:#182033;
+color:white
+}
+
+.close{
+float:left;
+background:#eee;
+padding:5px 12px;
+border-radius:8px
+}
+
+.dark .close{background:#27344e;color:white}
+
+.hidden{display:none}
+
+@media(max-width:700px){
+.nav{flex-direction:column}
+.navlinks{justify-content:center}
+.hero{padding-top:50px}
+.search{flex-direction:column;gap:7px}
+.search button{padding:12px}
 }
 </style>
 </head>
@@ -287,252 +340,301 @@ footer{
 <body>
 
 <header>
-  <h1>Grade 12 — Scientific</h1>
-  <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی ـ کوردستان</p>
+<div class="nav">
+
+<div class="logo">
+📚 <span>Kurd</span>Study
+</div>
+
+<div class="navlinks">
+<button onclick="home()">سەرەتا</button>
+<button onclick="showSection('subjects')">وانەکان</button>
+<button onclick="showSection('tools')">ئامرازەکان</button>
+<button onclick="showOwner()">Owner</button>
+<button onclick="toggleDark()">🌙</button>
+</div>
+
+</div>
 </header>
-[8/26/2026 5:56 AM] Blnd ": <nav>
-  <button onclick="showHome()">سەرەتا</button>
-  <button onclick="openSubject('chemistry')">کیمیا</button>
-  <button onclick="openSubject('physics')">فیزیا</button>
-  <button onclick="openSubject('math')">بیرکاری</button>
-  <button onclick="openSubject('biology')">زیندەزانی</button>
-  <button onclick="openSubject('english')">English</button>
-  <button onclick="openSubject('arabic')">عەرەبی</button>
-  <button onclick="openSubject('exam')">Exam</button>
-</nav>
 
-<main class="container">
+<section class="hero" id="home">
 
-<!-- HOME -->
+<h1>KurdStudy</h1>
 
-<section id="home" class="section active">
+<h2>Grade 12 — Scientific</h2>
 
-<div class="hero">
-  <h2>بەخێربێیت بۆ Grade 12 Study Hub 📚</h2>
-  <p>
-    هەموو شتە پێویستەکانی خوێندنی پۆلی ١٢ی زانستی لە یەک شوێن.
-  </p>
+<p>
+پلاتفۆرمی خوێندنی پۆلی 12 زانستی بۆ قوتابیانی کوردستان.
+<br>
+Learn • Practice • Test • Succeed
+</p>
 
-  <input
-    class="search"
-    id="search"
-    placeholder="گەڕان بۆ وانە، بابەت یان وشە..."
-    onkeyup="searchContent()"
-  >
+<div class="search">
+<input id="searchInput"
+placeholder="گەڕان بۆ وانە، بابەت، وشەی English...">
+<button onclick="searchSite()">🔎 گەڕان</button>
+</div>
+
+</section>
+
+
+<section class="container" id="subjects">
+
+<div class="section-title">
+<h2>📚 وانەکان</h2>
+<p>هەموو وانە سەرەکییەکانی پۆلی 12 ـی زانستی</p>
 </div>
 
 <div class="subjects">
 
 <div class="card">
 <div class="icon">🧪</div>
-<h3>کیمیا</h3>
-<p>پێناسە، یاسا، ڕوونکردنەوە و نموونە.</p>
-<button class="btn" onclick="openSubject('chemistry')">کردنەوە</button>
+<h3>Chemistry</h3>
+<p>کیمیا — Chemistry</p>
+<button class="btn" onclick="openLesson('chemistry')">کردنەوە</button>
 </div>
 
 <div class="card">
 <div class="icon">⚛️</div>
-<h3>فیزیا</h3>
-<p>یاساکان، پێناسەکان و چارەسەری پرسیار.</p>
-<button class="btn" onclick="openSubject('physics')">کردنەوە</button>
+<h3>Physics</h3>
+<p>فیزیا — Physics</p>
+<button class="btn" onclick="openLesson('physics')">کردنەوە</button>
 </div>
 
 <div class="card">
 <div class="icon">📐</div>
-<h3>بیرکاری</h3>
-<p>فۆرمولا، نموونە و ڕاهێنان.</p>
-<button class="btn" onclick="openSubject('math')">کردنەوە</button>
+<h3>Mathematics</h3>
+<p>بیرکاری — Mathematics</p>
+<button class="btn" onclick="openLesson('math')">کردنەوە</button>
 </div>
 
 <div class="card">
 <div class="icon">🧬</div>
-<h3>زیندەزانی</h3>
-<p>بابەتە گرنگەکان و پێناسە زانستییەکان.</p>
-<button class="btn" onclick="openSubject('biology')">کردنەوە</button>
+<h3>Biology</h3>
+<p>زیندەزانی — Biology</p>
+<button class="btn" onclick="openLesson('biology')">کردنەوە</button>
 </div>
 
 <div class="card">
 <div class="icon">🇬🇧</div>
 <h3>English</h3>
-<p>Grammar، Vocabulary، Reading و Exercises.</p>
-<button class="btn" onclick="openSubject('english')">کردنەوە</button>
+<p>English + Kurdish Explanation</p>
+<button class="btn" onclick="openLesson('english')">کردنەوە</button>
 </div>
 
 <div class="card">
 <div class="icon">📖</div>
-<h3>عەرەبی</h3>
-<p>ڕێزمان، دەق و ڕاهێنان.</p>
-<button class="btn" onclick="openSubject('arabic')">کردنەوە</button>
+<h3>Kurdish</h3>
+<p>کوردی — وانە و تێگەیشتن</p>
+<button class="btn" onclick="openLesson('kurdish')">کردنەوە</button>
 </div>
 
 </div>
-
-<div class="tools">
-
-<div class="tool" onclick="openSubject('exam')">
-<h3>📝 Exam</h3>
-<p>تاقیکردنەوەی خۆکار</p>
-</div>
-
-<div class="tool" onclick="alert('ئەم بەشە لە وەشانی داهاتوودا زیاد دەکرێت.')">
-<h3>🃏 Flashcards</h3>
-<p>کارتەکانی بیرخستنەوە</p>
-</div>
-
-<div class="tool" onclick="alert('ئەم بەشە لە وەشانی داهاتوودا زیاد دەکرێت.')">
-<h3>📊 Progress</h3>
-<p>شوێنکەوتنی پێشکەوتن</p>
-</div>
-
-<div class="tool" onclick="alert('AI Tutor لە قۆناغی داهاتوودا بەستەر دەکرێت.')">
-<h3>🤖 AI Tutor</h3>
-<p>یاریدەدەری زیرەکی خوێندن</p>
-</div>
-
-</div>
-
 </section>
 
 
-<!-- CHEMISTRY -->
+<section class="container" id="tools">
 
-<section id="chemistry" class="section">
-
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
-
-<div class="hero">
-<h2>🧪 کیمیا</h2>
-<p>بنەما و بابەتە سەرەکییەکانی کیمیا</p>
+<div class="section-title">
+<h2>🚀 ئامرازەکانی KurdStudy</h2>
+<p>هەموو شتێک بۆ خوێندن لە یەک شوێن</p>
 </div>
 
-<div class="topic">
-<button onclick="toggleTopic(this)">١. پێناسەی کیمیا</button>
-<div class="topic-content">
+<div class="features">
 
-<div class="definition">
-<b>پێناسە:</b>
-کیمیا زانستی لێکۆڵینەوەی مادە، تایبەتمەندییەکانی مادە و گۆڕانکارییەکانیە.
+<div class="feature">
+<div class="big">📝</div>
+<h3>Exam</h3>
+<p>تاقیکردنەوە و پرسیاری نموونەیی</p>
+<button class="btn" onclick="startQuiz()">دەستپێکردن</button>
 </div>
 
-<div class="example">
-<b>نموونە:</b>
-گۆڕینی ئاو بۆ بەستەڵک گۆڕانکارییەکی فیزیکییە، بەڵام سووتانی مادە گۆڕانکارییەکی کیمیاییە.
+<div class="feature">
+<div class="big">🃏</div>
+<h3>Flashcards</h3>
+<p>وشە و بیرۆکە گرنگەکان</p>
+<button class="btn" onclick="flashcards()">کردنەوە</button>
 </div>
 
-</div>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. مادە</button>
-<div class="topic-content">
-
-<div class="definition">
-<b>پێناسە:</b>
-مادە هەر شتێکە کە شوێنێک داگیر دەکات و کێشی هەیە.
+<div class="feature">
+<div class="big">📊</div>
+<h3>Progress</h3>
+<p>شوێنکەوتنی پێشکەوتنت</p>
+<button class="btn" onclick="progress()">بینین</button>
 </div>
 
-<p>مادە بە شێوە سەرەکییەکانی جامد، شلە و گاز دەبینرێت.</p>
-
-</div>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">٣. گۆڕانکارییەکان</button>
-<div class="topic-content">
-
-<div class="definition">
-<b>گۆڕانکاریی فیزیکی:</b>
-گۆڕانێکە کە جۆری مادەکە ناگۆڕێت.
+<div class="feature">
+<div class="big">🤖</div>
+<h3>AI Tutor</h3>
+<p>یارمەتیدەری خوێندنی زیرەک</p>
+<button class="btn" onclick="aiTutor()">کردنەوە</button>
 </div>
 
-<div class="definition">
-<b>گۆڕانکاریی کیمیایی:</b>
-گۆڕانێکە کە مادەی نوێ دروست دەکات.
+<div class="feature">
+<div class="big">📄</div>
+<h3>PDF Library</h3>
+<p>کتێب و سەرچاوە فێرکارییەکان</p>
+<button class="btn" onclick="pdfLibrary()">PDF Library</button>
 </div>
 
 </div>
-</div>
-
 </section>
 
 
-<!-- PHYSICS -->
+<section class="container">
 
-<section id="physics" class="section">
+<div class="lesson"> <h2>🎯 سیستەمی خوێندنی KurdStudy</h2>
 
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+<p>
+ئامانجی KurdStudy ئەوەیە قوتابی بتوانێت لە یەک شوێن
+وانە بخوێنێت، تێبینی بنووسێت، پرسیار چارەسەر بکات،
+خۆی تاقیبکاتەوە و پێشکەوتنی خۆی ببینێت.
+</p>
 
-<div class="hero">
-<h2>⚛️ فیزیا</h2>
-<p>بنەما و یاساکانی فیزیا</p>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">١. خێرایی</button>
-<div class="topic-content">
- <div class="definition">
-<b>پێناسە:</b>
-خێرایی بریتییە لە بڕی دووریی بڕاوە لە یەکەی کاتدا.
-</div>
-
-<div class="formula">
-v = d / t
-</div>
-
-<div class="example">
-<b>نموونە:</b>
-ئەگەر ئۆتۆمبێلێک 100 m لە 20 s ببڕێت:
+<div class="term">
+<strong>English:</strong> Study efficiently
 <br>
-v = 100 / 20 = 5 m/s
+<strong>کوردی:</strong> بە شێوەیەکی کاریگەر بخوێنە.
+</div>
+
+<div class="term">
+<strong>English:</strong> Practice makes progress.
+<br>
+<strong>کوردی:</strong> ڕاهێنان دەبێتە هۆی پێشکەوتن.
 </div>
 
 </div>
+
+<div class="owner" id="ownerPanel">
+
+<h2>👑 Owner Dashboard</h2>
+
+<p>Owner: <strong>Blnd Bashar</strong></p>
+
+<div class="owner-grid">
+
+<div class="owner-box">
+<h3>👥 Students</h3>
+<p id="students">0</p>
 </div>
 
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. یاسای دووەمی نیوتن</button>
-<div class="topic-content">
-
-<div class="definition">
-هێزی کۆیی لەسەر جەستەیەک یەکسانە بە کێش × خێرایی گۆڕان.
+<div class="owner-box">
+<h3>📚 Lessons</h3>
+<p>6 Subjects</p>
 </div>
 
-<div class="formula">
-F = m × a
+<div class="owner-box">
+<h3>📝 Exams</h3>
+<p>Active</p>
+</div>
+
+<div class="owner-box">
+<h3>🌐 Website</h3>
+<p>Public</p>
 </div>
 
 </div>
+
 </div>
 
 </section>
 
 
-<!-- MATH -->
+<footer>
 
-<section id="math" class="section">
+<h2>📚 KurdStudy</h2>
 
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
+<p>Grade 12 Scientific — Kurdistan</p>
 
-<div class="hero">
-<h2>📐 بیرکاری</h2>
-<p>فۆرمولا و بنەماکانی بیرکاری</p>
+<p>Created & Managed by <strong>Blnd Bashar</strong></p>
+
+<p>© 2026 KurdStudy. All Rights Reserved.</p>
+
+</footer>
+
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<button class="close" onclick="closeModal()">✕</button>
+
+<div id="modalContent"></div>
+
 </div>
 
-<div class="topic">
-<button onclick="toggleTopic(this)">١. هاوکێشە</button>
-<div class="topic-content">
-
-<div class="definition">
-<b>پێناسە:</b>
-هاوکێشە بریتییە لە یەکسانییەک کە تێیدا بڕێکی نەزانراو هەیە.
 </div>
 
-<div class="formula">
-ax + b = 0
+
+<script>
+
+const lessons={
+
+chemistry:{
+title:"🧪 Chemistry — کیمیا",
+text:
+<h2>Chemistry — کیمیا</h2>
+<p>کیمیا زانستی خوێندنەوەی مادە، پێکهاتە، تایبەتمەندی و گۆڕانکارییەکانیە.</p>
+
+<div class="term">
+<b>Matter — مادە</b>
+<br>
+Everything that has mass and occupies space.
+<br>
+هەر شتێکە کە کێشی هەبێت و شوێن داگیر بکات.
 </div>
 
-<div class="example">
-<b>نموونە:</b>
+<div class="term">
+<b>Atom — ئەتم</b>
+<br>
+The smallest unit of an element that retains its chemical properties.
+<br>
+بچووکترین یەکەی توخمە کە تایبەتمەندییە کیمیاییەکانی خۆی دەپارێزێت.
+</div>
+
+},
+
+physics:{
+title:"⚛️ Physics — فیزیا",
+text:
+<h2>Physics — فیزیا</h2>
+<p>فیزیا یاسا و پدیده‌کانی سروشت وەک جوڵە، وزە و هێز دەخوێنێت.</p>
+
+<div class="term">
+<b>Force — هێز</b>
+<br>
+A push or pull that can change the motion of an object.
+<br>
+پاڵنان یان ڕاکێشانێکە کە دەتوانێت جوڵەی شتێک بگۆڕێت.
+</div>
+
+<div class="term">
+<b>Energy — وزە</b>
+<br>
+The ability to do work.
+<br>
+توانای ئەنجامدانی کارە.
+</div>
+
+},
+
+math:{
+title:"📐 Mathematics — بیرکاری",
+text:
+<h2>Mathematics — بیرکاری</h2>
+<p>بیرکاری پەیوەندی نێوان ژمارە، یاسا، هێڵکاری و چارەسەرکردنی کێشەکانە.</p>
+
+<div class="term">
+<b>Equation — هاوکێشە</b>
+<br>
+A mathematical statement showing that two expressions are equal.
+<br>
+دەربڕینێکی بیرکارییە کە یەکسانی دوو دەربڕین پیشان دەدات.
+</div>
+
+<div class="term">
+<b>Example — نموونە</b>
+<br>
 2x + 4 = 10
 <br>
 2x = 6
@@ -540,330 +642,322 @@ ax + b = 0
 x = 3
 </div>
 
-</div>
-</div>
+},
 
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. دووجایەتی</button>
-<div class="topic-content">
+biology:{
+title:"🧬 Biology — زیندەزانی",
+text:
+<h2>Biology — زیندەزانی</h2>
+<p>زیندەزانی زانستی خوێندنی ژیانداران و پرۆسەکانی ژیانە.</p>
 
-<div class="formula">
-ax² + bx + c = 0
-</div>
-
-<div class="definition">
-لە هاوکێشەی دووجایەتی‌دا توانای گەورەترین بڕ ٢ ـە.
-</div>
-
-</div>
+<div class="term">
+<b>Cell — خانە</b>
+<br>
+The basic structural and functional unit of life.
+<br>
+بنەڕەتیترین یەکەی پێکهاتە و کارکردنی ژیانە.
 </div>
 
-</section>
-
-
-<!-- BIOLOGY -->
-
-<section id="biology" class="section">
-
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
-
-<div class="hero">
-<h2>🧬 زیندەزانی</h2>
-<p>بنەما و پێناسە زانستییەکان</p>
+<div class="term">
+<b>DNA</b>
+<br>
+The molecule that carries genetic information.
+<br>
+مولیکولێکە کە زانیارییە وەراثییەکان هەڵدەگرێت.
 </div>
 
-<div class="topic">
-<button onclick="toggleTopic(this)">١. خانە</button>
-<div class="topic-content">
+},
 
-<div class="definition">
-<b>پێناسە:</b>
-خانە بنەڕەتیترین یەکەی ژیانە و هەموو زیندەوەرێک لە یەک یان زیاتر خانە پێک هاتووە.
+english:{
+title:"🇬🇧 English — ئینگلیزی",
+text:
+<h2>English — ئینگلیزی</h2>
+
+<div class="term">
+<b>Vocabulary — وشەسازی</b>
+<br>
+Improve your vocabulary by learning words with their Kurdish meanings.
+<br>
+وشەکان لەگەڵ واتای کوردییان فێربە.
 </div>
 
-</div>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. DNA</button>
-<div class="topic-content">
-
-<div class="definition">
-DNA مادەی ژینەتیکییە کە زانیارییە ژینەتییکییەکانی زیندەوەر هەڵدەگرێت.
-</div>
-
-</div>
+<div class="term">
+<b>Important — گرنگ</b>
+<br>
+Meaning: گرنگ
+<br>
+Example: This is an important lesson.
+<br>
+ئەمە وانەیەکی گرنگە.
 </div>
 
-</section>
-
-
-<!-- ENGLISH -->
-
-<section id="english" class="section">
-
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
-
-<div class="hero">
-<h2>🇬🇧 English</h2>
-<p>Grammar • Vocabulary • Reading • Exercises</p>
+<div class="term">
+<b>Achievement — دەستکەوت</b>
+<br>
+Meaning: دەستکەوت / سەرکەوتن
 </div>
 
-<div class="topic">
-<button onclick="toggleTopic(this)">١. Present Simple</button>
-<div class="topic-content">
+},
 
-<div class="definition">
-<b>Usage:</b>
-Present Simple is used for habits, routines and general facts.
+kurdish:{
+title:"📖 Kurdish — کوردی",
+text:
+<h2>کوردی</h2>
+<p>بەشی کوردی بۆ خوێندنەوە، تێگەیشتن، ڕێزمان و پرسیارەکانی تاقیکردنەوە.</p>
+
+<div class="term">
+<b>تێگەیشتن لە دەق</b>
+<br>
+سەرەتا دەقەکە بە وردی بخوێنەوە، پاشان بیرۆکە سەرەکییەکان دیاری بکە.
 </div>
 
-<div class="example">
-<b>Example:</b><br>
-I study every day.<br>
-She goes to school every morning.
-</div>
+}
 
-</div>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. Vocabulary</button>
-<div class="topic-content">
-
-<p><b>Important:</b> لە وەشانی داهاتوودا وشەکانی هەر یونیت بە مانا و نموونە زیاد دەکرێن.</p>
-
-</div>
-</div>
-
-</section>
+};
 
 
-<!-- ARABIC -->
+function openLesson(id){
 
-<section id="arabic" class="section">
+let x=lessons[id];
 
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
-
-<div class="hero">
-<h2>📖 عەرەبی</h2>
-<p>ڕێزمان و ڕاهێنان</p>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">١. الجملة الاسمية</button>
-<div class="topic-content">
-
-<div class="definition">
-الجملة الاسمية هي الجملة التي تبدأ باسم، وتتكون غالباً من مبتدأ وخبر.
-</div>
-
-<div class="example">
-مثال: الطالبُ مجتهدٌ.
-</div>
-
-</div>
-</div>
-
-<div class="topic">
-<button onclick="toggleTopic(this)">٢. الجملة الفعلية</button>
-<div class="topic-content">
-
-<div class="definition">
-الجملة الفعلية هي الجملة التي تبدأ بفعل.
-</div>
-
-<div class="example">
-مثال: كتبَ الطالبُ الدرسَ.
-</div>
-
-</div>
-</div>
-
-</section>
-
-
-<!-- EXAM -->
-
-<section id="exam" class="section">
-
-<button class="btn back" onclick="showHome()">← گەڕانەوە</button>
-
-<div class="hero">
-<h2>📝 تاقیکردنەوە</h2>
-<p>خۆت تاقی بکەرەوە</p>
-</div>
-
-<div class="quiz-box">
-
-<h3 id="question">پرسیار</h3>
-
-<div id="options"></div>
-
-<div id="result"></div>
-
-<button class="btn" onclick="nextQuestion()" style="margin-top:15px">
-پرسیاری دواتر →
+document.getElementById("modalContent").innerHTML=
+<h1>${x.title}</h1>
+<br>
+${x.text}
+<br>
+<button class="btn" onclick="markComplete('${id}')">
+✅ وانەکە تەواو کردم
 </button>
+;
+[8/26/2026 6:28 AM] Blnd ": document.getElementById("modal").classList.add("show");
+}
 
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
+}
+
+function showSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function home(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleDark(){
+document.body.classList.toggle("dark");
+localStorage.setItem(
+"dark",
+document.body.classList.contains("dark")
+);
+}
+
+if(localStorage.getItem("dark")==="true"){
+document.body.classList.add("dark");
+}
+
+
+function searchSite(){
+
+let q=document.getElementById("searchInput").value.toLowerCase();
+
+if(!q){
+alert("تکایە وشەیەک بنووسە بۆ گەڕان.");
+return;
+}
+
+let found=[];
+
+Object.keys(lessons).forEach(k=>{
+if(
+lessons[k].title.toLowerCase().includes(q) ||
+lessons[k].text.toLowerCase().includes(q)
+){
+found.push(lessons[k].title);
+}
+});
+
+document.getElementById("modalContent").innerHTML=
+<h2>🔎 ئەنجامی گەڕان</h2>
+<br>
+${
+found.length
+? found.map(x=><p>📚 ${x}</p>).join("")
+: "<p>هیچ ئەنجامێک نەدۆزرایەوە.</p>"
+}
+;
+
+document.getElementById("modal").classList.add("show");
+}
+
+
+function startQuiz(){
+
+document.getElementById("modalContent").innerHTML=
+
+<h2>📝 Quick Exam</h2>
+
+<p>پرسیار 1: What is the basic unit of life?</p>
+
+<button class="option" onclick="answer(true)">A) Cell — خانە</button>
+<button class="option" onclick="answer(false)">B) Atom — ئەتم</button>
+<button class="option" onclick="answer(false)">C) Tissue — جۆرە بافت</button>
+
+<hr>
+
+<p>پرسیار 2: What is Energy?</p>
+
+<button class="option" onclick="answer(true)">A) Ability to do work</button>
+<button class="option" onclick="answer(false)">B) A type of cell</button>
+
+;
+
+document.getElementById("modal").classList.add("show");
+}
+
+function answer(correct){
+
+if(correct){
+alert("🎉 ڕاستە! زۆر باش.");
+}else{
+alert("❌ هەڵەیە. دووبارە هەوڵ بدە.");
+}
+}
+
+
+function flashcards(){
+
+document.getElementById("modalContent").innerHTML=
+
+<h2>🃏 Flashcards</h2>
+
+<div class="term">
+<h2>Cell</h2>
+<p>خانە</p>
 </div>
 
-</section>
+<div class="term">
+<h2>Force</h2>
+<p>هێز</p>
+</div>
 
-</main>
+<div class="term">
+<h2>Energy</h2>
+<p>وزە</p>
+</div>
 
-<footer>
-Grade 12 Study Hub — Kurdistan 2026 ©
-</footer>
+<div class="term">
+<h2>Equation</h2>
+<p>هاوکێشە</p>
+</div>
+;
 
-
-<script>
- const sections = document.querySelectorAll(".section");
-
-function hideAll(){
-  sections.forEach(s => s.classList.remove("active"));
-}
-
-function showHome(){
-  hideAll();
-  document.getElementById("home").classList.add("active");
-  window.scrollTo(0,0);
-}
-
-function openSubject(id){
-  hideAll();
-  document.getElementById(id).classList.add("active");
-  window.scrollTo(0,0);
-}
-
-function toggleTopic(button){
-  button.parentElement.classList.toggle("open");
-}
-
-function searchContent(){
-
-  const text =
-    document.getElementById("search").value.toLowerCase();
-
-  document.querySelectorAll(".card").forEach(card => {
-
-    const content = card.innerText.toLowerCase();
-
-    card.style.display =
-      content.includes(text) ? "block" : "none";
-
-  });
+document.getElementById("modal").classList.add("show");
 }
 
 
-/* QUIZ */
+function progress(){
 
-const questions = [
+let completed=
+JSON.parse(localStorage.getItem("completed")||"[]");
 
-{
-q:"یەکەی خێرایی چییە؟",
-options:["m/s","kg","N","J"],
-answer:0
-},
+document.getElementById("modalContent").innerHTML=
 
-{
-q:"فۆرمولای خێرایی کامەیە؟",
-options:["F = ma","v = d/t","P = VI","E = mc²"],
-answer:1
-},
+<h2>📊 Progress</h2>
 
-{
-q:"خانە چییە؟",
-options:[
-"بنەڕەتیترین یەکەی ژیان",
-"جۆرێک لە ئاو",
-"مادەیەکی کیمیایی",
-"جۆرێک لە وزە"
-],
-answer:0
-},
+<p>وانە تەواوکراوەکان: 
+<b>${completed.length}</b> / 6
+</p>
 
-{
-q:"Present Simple بۆ چی بەکاردێت؟",
-options:[
-"کارێکی ڕابردوو",
-"ڕووداوێکی خەیاڵی",
-"عادت و ڕاستییە گشتییەکان",
-"تەنها بۆ داهاتوو"
-],
-answer:2
+<div class="term">
+پێشکەوتن:
+<strong>${Math.round(completed.length/6*100)}%</strong>
+</div>
+;
+
+document.getElementById("modal").classList.add("show");
 }
 
-];
 
-let currentQuestion=0;
-let score=0;
+function markComplete(id){
 
-function loadQuestion(){
+let completed=
+JSON.parse(localStorage.getItem("completed")||"[]");
 
-  const q=questions[currentQuestion];
-
-  document.getElementById("question").innerText =
-    (currentQuestion+1)+". "+q.q;
-
-  const options=document.getElementById("options");
-
-  options.innerHTML="";
-
-  q.options.forEach((option,index)=>{
-
-    const btn=document.createElement("button");
-
-    btn.className="option";
-    btn.innerText=option;
-
-    btn.onclick=function(){
-
-      if(index===q.answer){
-        score++;
-        document.getElementById("result").innerText="✅ وەڵامی ڕاستە!";
-      }else{
-        document.getElementById("result").innerText=
-          "❌ هەڵەیە. وەڵامی ڕاست: "+q.options[q.answer];
-      }
-
-      document
-        .querySelectorAll(".option")
-        .forEach(x=>x.disabled=true);
-
-    };
-
-    options.appendChild(btn);
-
-  });
-
-  document.getElementById("result").innerText="";
+if(!completed.includes(id)){
+completed.push(id);
+localStorage.setItem(
+"completed",
+JSON.stringify(completed)
+);
 }
 
-function nextQuestion(){
-
-  currentQuestion++;
-
-  if(currentQuestion>=questions.length){
-
-    document.getElementById("question").innerText=
-      "🎉 تاقیکردنەوە تەواو بوو!";
-
-    document.getElementById("options").innerHTML="";
-
-    document.getElementById("result").innerText=
-      "ئەنجام: "+score+" لە "+questions.length;
-
-    currentQuestion=0;
-    score=0;
-
-    return;
-  }
-
-  loadQuestion();
+alert("✅ وانەکە وەک تەواوکراو تۆمارکرا.");
 }
 
-loadQuestion();
+
+function aiTutor(){
+
+document.getElementById("modalContent").innerHTML=
+
+<h2>🤖 AI Tutor</h2>
+
+<p>
+لە وەشانی داهاتوودا AI Tutor ـەکە بە سیستەمی AI ـی ڕاستەقینە
+دەبەسترێتەوە بۆ ئەوەی قوتابی پرسیاری وانەکانی بکات.
+</p>
+
+<div class="term">
+<b>نموونە:</b>
+<br>
+"Explain photosynthesis in Kurdish."
+<br><br>
+"پرۆسەی photosynthesis بە کوردی ڕوون بکەوە."
+</div>
+;
+
+document.getElementById("modal").classList.add("show");
+}
+
+
+function pdfLibrary(){
+
+document.getElementById("modalContent").innerHTML=
+
+<h2>📄 PDF Library</h2>
+
+<p>
+لێرەدا دەتوانین PDF ـەکانی هەر وانەیەک زیاد بکەین.
+</p>
+
+<div class="term">
+🧪 Chemistry PDF
+<br>
+⚛️ Physics PDF
+<br>
+📐 Mathematics PDF
+<br>
+🧬 Biology PDF
+<br>
+🇬🇧 English PDF
+</div>
+
+<p>
+PDF ـەکان دەتوانرێن دواتر بە لینک یان فایل لە GitHub زیاد بکرێن.
+</p>
+;
+
+document.getElementById("modal").classList.add("show");
+}
+
+
+function showOwner(){
+
+document.getElementById("ownerPanel").classList.add("show");
+
+document.getElementById("ownerPanel")
+.scrollIntoView({behavior:"smooth"});
+}
 
 </script>
 
