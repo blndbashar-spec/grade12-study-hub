@@ -1,0 +1,244 @@
+[8/26/2026 5:34 AM] Blnd ": <!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 12 Study Hub</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-right: 20px;
+    }
+
+    .hero {
+      padding: 70px 7%;
+      background: linear-gradient(135deg, #172554, #2563eb);
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      opacity: .9;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+
+    .title {
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.08);
+      transition: .2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: #667085;
+      margin-bottom: 18px;
+      line-height: 1.7;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .features {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 60px;
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    @media(max-width:600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎓 Grade 12 Study Hub</div>
+
+  <nav>
+    <a href="#subjects">وانەکان</a>
+    <a href="#features">تایبەتمەندییەکان</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Grade 12 — Scientific</h1>
+  <p>ناوەندی خوێندنی پۆلی ١٢ی زانستی ـ کوردستان</p>
+</section>
+
+<main class="container">
+
+  <h2 class="title" id="subjects">📚 وانەکان</h2>
+
+  <section class="subjects">
+
+    <div class="card">
+      <h3>🧪 کیمیا</h3>
+      <p>بابەتەکان، پەڕەی خوێندنەوە، پرسیار و تاقیکردنەوە.</p>
+      <button onclick="openSubject('کیمیا')">کردنەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>📐 بیرکاری</h3>
+      <p>یاساکان، نموونەی چارەسەرکراو و ڕاهێنان.</p>
+      <button onclick="openSubject('بیرکاری')">کردنەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>⚛️ فیزیا</h3>
+      <p>فۆرمولەکان، ڕوونکردنەوە و پرسیارەکان.</p>
+      <button onclick="openSubject('فیزیا')">کردنەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>📖 عەرەبی</h3>
+      <p>ڕێزمان، ئەدەب، دەق و پرسیارەکانی تاقیکردنەوە.</p>
+      <button onclick="openSubject('عەرەبی')">کردنەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>🇬🇧 ئینگلیزی</h3>
+      <p>Grammar، Vocabulary، Reading و Exercises.</p>
+      <button onclick="openSubject('ئینگلیزی')">کردنەوە</button>
+    </div>
+
+    <div class="card">
+      <h3>🌿 زیندەزانی</h3>
+      <p>بابەتەکان و پرسیارەکانی پۆلی ١٢ی زانستی.</p>
+      <button onclick="openSubject('زیندەزانی')">کردنەوە</button>
+    </div>
+
+  </section>
+
+  <section class="features" id="features">
+[8/26/2026 5:34 AM] Blnd ": <div class="feature">
+      <h3>📝 Exam</h3>
+      <p>تاقیکردنەوە و پرسیارەکان</p>
+    </div>
+
+    <div class="feature">
+      <h3>🃏 Flashcards</h3>
+      <p>کارتەکانی بیرخستنەوە</p>
+    </div>
+
+    <div class="feature">
+      <h3>📊 Progress</h3>
+      <p>شوێنکەوتنی پێشکەوتنت</p>
+    </div>
+
+    <div class="feature">
+      <h3>🤖 AI Tutor</h3>
+      <p>یاریدەدەری زیرەکی خوێندن</p>
+    </div>
+
+    <div class="feature">
+      <h3>📄 PDF Library</h3>
+      <p>کتێب و مەلزەمەکان</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Grade 12 Study Hub — Kurdistan</p>
+</footer>
+
+<script>
+  function openSubject(subject) {
+    alert("بەشی " + subject + " بە زوویی زیاد دەکرێت.");
+  }
+</script>
+
+</body>
+</html>
